@@ -90,11 +90,11 @@ export function UserMenu({ variant = 'avatar' }: { variant?: 'avatar' | 'card' }
         onClick={toggle}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={variant === 'card' ? `User menu for ${name}` : 'User menu'}
         className={variant === 'card'
           ? 'flex w-full items-center rounded-panel border border-line bg-soft p-2 text-left transition-colors hover:bg-violet-surface'
           : 'flex h-10 items-center gap-1 rounded-full border border-line bg-raised px-1.5 pr-2.5 text-ink transition-colors hover:bg-violet-surface'}
       >
+        <span className="sr-only">{name}, user menu</span>
         {trigger}
       </button>
 

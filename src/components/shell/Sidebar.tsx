@@ -43,6 +43,7 @@ export function Sidebar({
   const { setOriginFromEvent, setOriginFromElement } = useMotionOrigin();
   const scope = useId().replace(/:/g, '');
   const rail = variant === 'rail';
+  const platform = kind === 'platform';
   const pendingLeaves = app.leaveRequests.filter((item) => item.status === 'Pending').length;
 
   function rememberOrigin(event: MouseEvent<HTMLAnchorElement>) {
@@ -54,11 +55,22 @@ export function Sidebar({
   return (
     <aside
       className={[
-        'sticky top-4 flex h-full flex-col rounded-card border border-line bg-surface/95 shadow-elevated backdrop-blur',
+        'sticky top-4 flex h-full flex-col rounded-card border shadow-elevated backdrop-blur',
+        platform ? 'platform-sidebar' : 'border-line bg-surface/95',
         rail ? 'w-[72px] px-2 py-4' : variant === 'drawer' ? 'w-full p-4' : 'w-[272px] p-4 xl:w-[280px]',
       ].join(' ')}
       aria-label="Primary navigation"
     >
+      {platform && !rail ? (
+        <div className="px-1 pb-2">
+          <span
+            data-testid="platform-ribbon"
+            className="platform-ribbon inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold"
+          >
+            Platform
+          </span>
+        </div>
+      ) : null}
       <div className={`flex items-center ${rail ? 'justify-center' : 'justify-between gap-3 px-1 pb-4 pt-1'}`}>
         {rail ? (
           <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary-lilac to-brand text-sm font-semibold text-canvas">

@@ -159,8 +159,8 @@ export function TopBar({
         type="button"
         onClick={openPalette}
         className="hidden h-10 items-center gap-2 rounded-full border border-line bg-raised px-3 text-xs text-copy-muted shadow-elevated transition-colors hover:bg-violet-surface hover:text-ink sm:flex"
-        aria-label="Search or jump to a page"
       >
+        <span className="sr-only">Search or jump to… ⌘K</span>
         <Search className="h-4 w-4" aria-hidden />
         <span className="hidden lg:inline">Search or jump to…</span>
         <kbd className="rounded-md border border-line bg-soft px-1.5 py-0.5 text-[9px] text-copy-faint">⌘K</kbd>

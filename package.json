@@ -28,6 +28,8 @@
     "db:setup": "npm run db:migrate && npm run db:seed",
     "test": "tsx --test --test-concurrency=1 \"server/tests/*.test.ts\" \"src/data/*.test.ts\"",
     "test:motion": "node --test tests/motion.spec.mjs",
+    "test:f2": "node --test tests/f2-platform.spec.mjs",
+    "test:f2:screenshots": "node tests/f2-screenshots.mjs",
     "security:audit": "npm audit --omit=dev",
     "security:scan": "node scripts/secret-scan.mjs",
     "security:gates": "npm run security:audit && npm run security:scan"

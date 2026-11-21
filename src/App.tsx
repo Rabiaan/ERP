@@ -7,6 +7,7 @@ import React, { Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { PlatformOverrideProvider, usePlatformOverride } from './context/PlatformOverrideContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { MotionProvider } from './motion';
 import { AppShell } from './components/shell/AppShell';
@@ -40,6 +41,7 @@ import {
   WorkspaceFallbackPage,
 } from './pages/workspace/WorkspacePages';
 import { EmployeeDetailPage } from './pages/EmployeeDetailPage';
+import { OverrideWorkspacePreview } from './pages/workspace/OverrideWorkspacePreview';
 
 const MODULE_KEYS: ModuleKey[] = ['hr', 'retail', 'school', 'accounts'];
 const MotionGallery = React.lazy(() => import('./pages/dev/MotionGallery'));
@@ -184,6 +186,15 @@ function WorkspaceRoute() {
   const { module = '' } = useParams();
   if (!MODULE_KEYS.includes(module as ModuleKey)) return <Navigate to="/" replace />;
   const key = module as ModuleKey;
+  const override = usePlatformOverride();
+
+  if (override.state) {
+    return (
+      <AppShell kind="workspace" sections={workspaceNav(key)}>
+        <OverrideWorkspacePreview />
+      </AppShell>
+    );
+  }
 
   return (
     <RequireAuth scope="workspace">
@@ -245,6 +256,7 @@ export default function App() {
         <AuthProvider>
           <AppProvider>
             <MotionProvider>
+              <PlatformOverrideProvider>
               <Routes>
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/accept-invite" element={<AcceptInvitePage />} />
@@ -270,6 +282,7 @@ export default function App() {
                 ) : null}
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
+              </PlatformOverrideProvider>
             </MotionProvider>
           </AppProvider>
         </AuthProvider>

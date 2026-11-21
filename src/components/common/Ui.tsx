@@ -1,4 +1,4 @@
-import React, { useEffect, useId, type ReactNode } from 'react';
+import React, { useEffect, useId, type MouseEvent, type ReactNode } from 'react';
 import { AlertCircle, Inbox, LoaderCircle, LockKeyhole, X } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { useAuth } from '../../context/AuthContext';
@@ -247,16 +247,18 @@ export interface GridColumn<T> {
   className?: string;
 }
 
-export function DataGrid<T extends { id?: unknown }>({
+export function DataGrid<T>({
   columns,
   rows,
   keyFor,
+  onRowClick,
   emptyTitle = 'Nothing here yet',
   emptyMessage = 'New records will appear here once they are added.',
 }: {
   columns: GridColumn<T>[];
   rows: T[];
   keyFor?: (row: T, index: number) => string;
+  onRowClick?: (row: T, index: number, event: MouseEvent<HTMLTableRowElement>) => void;
   emptyTitle?: string;
   emptyMessage?: string;
 }) {
@@ -279,7 +281,11 @@ export function DataGrid<T extends { id?: unknown }>({
         </thead>
         <tbody>
           {rows.map((row, index) => (
-            <tr key={keyFor?.(row, index) ?? String(row.id ?? index)} className="border-t border-line">
+            <tr
+              key={keyFor?.(row, index) ?? String((row as { id?: unknown }).id ?? index)}
+              onClick={onRowClick ? (event) => onRowClick(row, index, event) : undefined}
+              className={cn('border-t border-line', onRowClick ? 'cursor-pointer transition-colors hover:bg-violet-surface/50' : '')}
+            >
               {columns.map((column) => (
                 <td key={column.key} className={cn('px-4 py-3 text-xs text-ink-soft align-middle', column.className)}>
                   {column.render ? column.render(row) : formatCell((row as Record<string, unknown>)[column.key])}

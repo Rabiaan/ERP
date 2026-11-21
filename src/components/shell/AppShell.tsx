@@ -3,7 +3,10 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useApp } from '../../context/AppContext';
+import { usePlatformOverride } from '../../context/PlatformOverrideContext';
 import { useMotionOrigin, Modal, RouteTransition, SideDrawer } from '../../motion';
+import { MODULE_CATALOG } from '../../data/provider';
+import { OverrideBanner, OverrideWriteGuard } from '../platform/OverrideBanners';
 import type { ModuleKey } from '../../api/types';
 import type { NavItem, NavSection } from '../../lib/nav';
 import { Sidebar } from './Sidebar';
@@ -28,6 +31,7 @@ function permissionVisible(item: NavItem, can: (permission: string) => boolean):
 export function AppShell({ kind, sections, children }: ShellProps) {
   const auth = useAuth();
   const app = useApp();
+  const override = usePlatformOverride();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { setOriginFromElement } = useMotionOrigin();
@@ -101,15 +105,32 @@ export function AppShell({ kind, sections, children }: ShellProps) {
       .filter((section) => section.items.length > 0);
   }, [auth, kind, pathname, sections]);
 
-  const switchModules = (auth.workspace?.modules ?? []).filter((item) =>
-    auth.workspace?.mode === 'platform' || auth.can(`${item.module_key}.dashboard.view`),
-  );
+  const switchModules = (auth.workspace?.modules ?? []).length
+    ? (auth.workspace?.modules ?? []).filter((item) =>
+        auth.workspace?.mode === 'platform' || auth.can(`${item.module_key}.dashboard.view`))
+    : MODULE_CATALOG.map((item) => ({ module_key: item.key, name: item.name, status: 'active' }));
 
   async function switchSubmit(event: FormEvent) {
     event.preventDefault();
     setSwitchError(null);
     const moduleKey = switchModule as ModuleKey;
     if (!moduleKey) return;
+    if (override.state) {
+      if (switchMode === 'support' && !switchReason.trim()) {
+        setSwitchError('A reason is required for support mode.');
+        return;
+      }
+      await override.start({
+        clientId: override.state.clientId,
+        clientName: override.state.clientName,
+        moduleKey,
+        mode: switchMode,
+        reason: switchMode === 'support' ? switchReason.trim() : 'Platform inspection',
+      });
+      setSwitchOpen(false);
+      navigate(`/w/${moduleKey}/dashboard`);
+      return;
+    }
     if (auth.workspace?.mode === 'platform' && auth.workspace.client) {
       try {
         await auth.enterAccess({
@@ -171,7 +192,9 @@ export function AppShell({ kind, sections, children }: ShellProps) {
             }}
           />
 
-          {kind === 'workspace' && auth.workspace?.mode === 'platform' ? (
+          {kind === 'workspace' && override.state ? <OverrideBanner /> : null}
+
+          {kind === 'workspace' && !override.state && auth.workspace?.mode === 'platform' ? (
             <div className={`mt-4 flex flex-col gap-3 rounded-panel border border-dashed p-4 sm:flex-row sm:items-center sm:justify-between ${
               auth.workspace.reason ? 'border-caution bg-caution-soft' : 'border-brand bg-brand-soft'
             }`}>
@@ -200,7 +223,13 @@ export function AppShell({ kind, sections, children }: ShellProps) {
           ) : null}
 
           <div className="mt-4">
-            <RouteTransition routeKey={pathname}>{children ?? <Outlet />}</RouteTransition>
+            {kind === 'workspace' && override.state ? (
+              <OverrideWriteGuard>
+                <RouteTransition routeKey={pathname}>{children ?? <Outlet />}</RouteTransition>
+              </OverrideWriteGuard>
+            ) : (
+              <RouteTransition routeKey={pathname}>{children ?? <Outlet />}</RouteTransition>
+            )}
           </div>
         </main>
       </div>

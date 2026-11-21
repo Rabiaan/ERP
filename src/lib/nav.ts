@@ -57,7 +57,7 @@ export const platformNav: NavSection[] = [
     items: [
       { to: '/platform', label: 'Overview', icon: LayoutDashboard, end: true },
       { to: '/platform/clients', label: 'Clients', icon: Building2 },
-      { to: '/platform/modules', label: 'Module catalog', icon: Package },
+      { to: '/platform/modules', label: 'Modules', icon: Package },
       { to: '/platform/modules/instances', label: 'All modules', icon: FolderKanban },
       { to: '/platform/provisioning', label: 'Provisioning', icon: Activity },
       { to: '/platform/plans', label: 'Plans & usage', icon: BadgeDollarSign },
@@ -68,7 +68,7 @@ export const platformNav: NavSection[] = [
     items: [
       { to: '/platform/access-log', label: 'Access log', icon: ShieldCheck },
       { to: '/platform/audit', label: 'Audit trail', icon: ScrollText },
-      { to: '/platform/health', label: 'System health', icon: LifeBuoy },
+      { to: '/platform/health', label: 'Health', icon: LifeBuoy },
       { to: '/platform/platform-users', label: 'Platform users', icon: UserCog },
     ],
   },
