@@ -211,5 +211,173 @@ Migration `0008` carries custom initial grants through asynchronous provisioning
 
 ## Current position
 
-Phases 0–13 are complete. The multi-tenant ERP, verification record, handover documentation, and
-Graphify connectivity artifacts are complete; the repository is ready for push.
+Backend Phases 0–13 are complete and pushed on `main` at `7407cf8`. The frontend redesign track below
+starts from the baseline captured in `FRONTEND_AUDIT.md`; F0 is DONE and F1–F7 are NOT STARTED.
+
+---
+
+## Frontend track
+
+Percentages are computed from the checklist boxes in this section: `ticked boxes ÷ total boxes × 100`.
+A stage can be DONE only when every box is ticked and its `docs/reports/STAGE_<n>_REPORT.md` exists.
+The audit did not execute F1–F7, so their score is 0% even where it confirms a baseline screen exists.
+
+| Stage | Scope | Gate (acceptance) | Status | Percent (from the audit, with how it was computed) | Evidence (commit hash and report path) | Last updated |
+| --- | --- | --- | --- | --- | --- | --- |
+| F0 | Audit | `FRONTEND_AUDIT.md` exists and covers stack, routes, shell, data, forms, tables, charts, overlays, accessibility, responsive, motion and QA | DONE | 100% (1 of 1 gate item; audit report exists at `FRONTEND_AUDIT.md`) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
+| F1 | Shell, sidebar and motion foundation | Redesigned shell, sidebar and reusable motion foundation pass the stage checklist and have a stage report | NOT STARTED | 0% (0 of 3 items evidenced; audit §3 and §11 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
+| F2 | Platform console | All 10 platform console screens pass the stage checklist and have a stage report | NOT STARTED | 0% (0 of 10 items evidenced; audit §2 route map and §13 gaps only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
+| F3 | HR workspace | All 11 HR pages pass all 5 sub-checks and have a stage report | NOT STARTED | 0% (0 of 55 sub-checks evidenced; audit §2, §4, §9 and §13 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
+| F4 | Retail workspace | All 14 Retail screens and flows pass the stage checklist and have a stage report | NOT STARTED | 0% (0 of 14 items evidenced; audit §2, §9 and §13 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
+| F5 | School workspace | All 14 School screens pass the stage checklist and have a stage report | NOT STARTED | 0% (0 of 14 items evidenced; audit §2, §9 and §13 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
+| F6 | Accounts workspace and Admin area | All 14 Accounts and Admin screens pass the stage checklist and have a stage report | NOT STARTED | 0% (0 of 14 items evidenced; audit §2, §9 and §13 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
+| F7 | Polish and verification | All 10 verification items pass and a final stage report exists | NOT STARTED | 0% (0 of 10 items evidenced; audit §12 and §13 list baseline QA and gaps only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
+
+Note: wiring the frontend to the real API is backend Phase 12 and happens after F7 unless a stage
+prompt explicitly says otherwise. The audit baseline must not be mistaken for stage completion.
+
+### F0 checklist
+
+- [x] `FRONTEND_AUDIT.md` exists and is the referenced baseline report.
+
+### F1 checklist
+
+- [ ] Shell — redesigned shell foundation and stage evidence.
+- [ ] Sidebar — redesigned sidebar foundation and stage evidence.
+- [ ] Motion foundation — one Motion library, tokens, origin-aware primitives and reduced-motion handling.
+
+### F2 checklist
+
+- [ ] Platform overview — redesigned and verified.
+- [ ] Clients — redesigned and verified.
+- [ ] Module catalog — redesigned and verified.
+- [ ] All modules — redesigned and verified.
+- [ ] Provisioning — redesigned and verified.
+- [ ] Plans and usage — redesigned and verified.
+- [ ] Access log — redesigned and verified.
+- [ ] Audit trail — redesigned and verified.
+- [ ] System health — redesigned and verified.
+- [ ] Platform users — redesigned and verified.
+
+### F3 checklist
+
+- Dashboard — [ ] redesigned · [ ] on provider · [ ] loading/empty/error states · [ ] accessibility · [ ] test
+- Employees — [ ] redesigned · [ ] on provider · [ ] loading/empty/error states · [ ] accessibility · [ ] test
+- Org Chart — [ ] redesigned · [ ] on provider · [ ] loading/empty/error states · [ ] accessibility · [ ] test
+- Onboarding — [ ] redesigned · [ ] on provider · [ ] loading/empty/error states · [ ] accessibility · [ ] test
+- Attendance — [ ] redesigned · [ ] on provider · [ ] loading/empty/error states · [ ] accessibility · [ ] test
+- Leave — [ ] redesigned · [ ] on provider · [ ] loading/empty/error states · [ ] accessibility · [ ] test
+- Pay Runs — [ ] redesigned · [ ] on provider · [ ] loading/empty/error states · [ ] accessibility · [ ] test
+- Recruitment — [ ] redesigned · [ ] on provider · [ ] loading/empty/error states · [ ] accessibility · [ ] test
+- Goals and Reviews — [ ] redesigned · [ ] on provider · [ ] loading/empty/error states · [ ] accessibility · [ ] test
+- Workplace and Ops — [ ] redesigned · [ ] on provider · [ ] loading/empty/error states · [ ] accessibility · [ ] test
+- Reports — [ ] redesigned · [ ] on provider · [ ] loading/empty/error states · [ ] accessibility · [ ] test
+
+### F4 checklist
+
+- [ ] Retail dashboard — redesigned and verified.
+- [ ] Products — redesigned and verified.
+- [ ] Customers — redesigned and verified.
+- [ ] Vendors — redesigned and verified.
+- [ ] Stock — redesigned and verified.
+- [ ] Expenses — redesigned and verified.
+- [ ] Duplicate Bill — redesigned and verified.
+- [ ] Invoice — redesigned and verified.
+- [ ] Sales View — redesigned and verified.
+- [ ] Itemwise Refund — redesigned and verified.
+- [ ] Banks — redesigned and verified.
+- [ ] Purchase Return — redesigned and verified.
+- [ ] Salesman — redesigned and verified.
+- [ ] Retail administration — redesigned and verified.
+
+### F5 checklist
+
+- [ ] School dashboard — redesigned and verified.
+- [ ] Students — redesigned and verified.
+- [ ] Guardians — redesigned and verified.
+- [ ] Classes — redesigned and verified.
+- [ ] Subjects — redesigned and verified.
+- [ ] Attendance — redesigned and verified.
+- [ ] Exams — redesigned and verified.
+- [ ] Grades — redesigned and verified.
+- [ ] Fees — redesigned and verified.
+- [ ] Staff — redesigned and verified.
+- [ ] Timetable — redesigned and verified.
+- [ ] Transport — redesigned and verified.
+- [ ] Admissions — redesigned and verified.
+- [ ] School administration — redesigned and verified.
+
+### F6 checklist
+
+- [ ] Accounts dashboard — redesigned and verified.
+- [ ] Chart of accounts — redesigned and verified.
+- [ ] Journals — redesigned and verified.
+- [ ] Ledgers — redesigned and verified.
+- [ ] Receivables — redesigned and verified.
+- [ ] Payables — redesigned and verified.
+- [ ] Banks — redesigned and verified.
+- [ ] Fiscal periods — redesigned and verified.
+- [ ] Admin users — redesigned and verified.
+- [ ] Admin roles and permissions — redesigned and verified.
+- [ ] Admin company profile — redesigned and verified.
+- [ ] Admin branches and warehouses — redesigned and verified.
+- [ ] Admin tax settings — redesigned and verified.
+- [ ] Admin audit log — redesigned and verified.
+
+### F7 checklist
+
+- [ ] Route-level code splitting removes the main-chunk warning.
+- [ ] Form library and schema validation replace manual form validation.
+- [ ] Role simulator is gated and placed in the user menu.
+- [ ] Automated accessibility tests are wired into test and CI.
+- [ ] Reduced-motion behaviour is implemented and verified.
+- [ ] Design tokens replace hardcoded component values.
+- [ ] Dedicated 404 page replaces the catch-all redirect.
+- [ ] Formatting and lint tooling are configured.
+- [ ] Visual QA screenshots are captured and reviewed at required breakpoints.
+- [ ] Final F7 report and tracker update are committed.
+
+## Handoff
+
+- **Current stage:** F0 DONE; F1 Shell, sidebar and motion foundation is NOT STARTED.
+- **Last completed task:** frontend baseline audit; findings recorded in `FRONTEND_AUDIT.md`.
+- **Next task:** begin F1. Implement only the shell, sidebar and motion foundation, run the stage gate, write `docs/reports/STAGE_F1_REPORT.md`, update this tracker, then stop and wait for approval.
+- **Open blockers:** none formally. Resolve the items in Known documentation issues only if asked; the audit findings in `FRONTEND_AUDIT.md` §13 are the F1–F7 work queue.
+- **Decisions made:** Motion 12.23.24 is the single animation library, imported from `motion/react`; one typed data provider at `src/data/provider.ts`; no second UI framework or animation library; server code, migrations and API contracts are out of scope for frontend stages; real API wiring is backend Phase 12 after F7 unless a stage says otherwise.
+- **Install:** `npm install`.
+- **Run:** `npm run dev:full` for frontend plus API, or `npm run dev` for the Vite dev server.
+- **Test:** `npm run lint`, `npm run typecheck`, `npm test`.
+- **Build:** `npm run build:all` or `npm run build` for the Vite bundle.
+- **Environment notes:** use `http://localhost:3000`; `127.0.0.1` is rejected by the configured API origin. Copy `.env.example` to `.env`, generate real secrets locally, then run `npm run db:up`, `npm run db:provision:setup` and `npm run db:setup`. After a Docker volume reset, rerun the provisioner setup before seeding. The audit observed Node v24.12.0 while README and local setup say 20+; record shows this conflict rather than resolving it here. Role simulation must be gated by `VITE_DEV_ROLE_SWITCH=true` and live in the user menu.
+- **Last update:** 2026-11-21.
+
+## Update protocol
+
+After every stage, and whenever work stops mid-stage:
+
+1. Update the stage row: status, percent, evidence commit and report path, and last-updated date.
+2. Tick only checklist boxes whose evidence is in the stage report.
+3. Rewrite the Handoff block so another tool can resume without extra context.
+4. Never mark anything DONE without a link to test output, screenshot or stage report.
+5. Commit the documentation change.
+
+## Known documentation issues
+
+These are recorded for follow-up and were not fixed by this documentation pass.
+
+| Issue | Evidence | Status |
+| --- | --- | --- |
+| Node version conflict: `PHASES.md` says Node 24 while `docs/LOCAL_SETUP.md` says 20+ | `PHASES.md` Phase 0; `docs/LOCAL_SETUP.md`; `FRONTEND_AUDIT.md` §1 observed v24.12.0 | Recorded |
+| `docs/ARCHITECTURE.md` header reportedly says Phase 7 in progress while trackers say it is done | Input issue list; current checked-in header now says Phase 13 complete, so verify whether this is stale | Recorded |
+| Docs describe a reason being required for Support access, but code requires it for Inspect too | Input issue list; `FRONTEND_AUDIT.md` §3 describes mode reason handling | Recorded |
+| Password-reset email delivery is not implemented | `docs/BUILD_PLAN.md` Phase 11 known limitation; `FRONTEND_AUDIT.md` route map includes forgot-password page | Recorded |
+| Deployment checklist file does not exist yet | Input issue list; `DEPLOYMENT.md` absent | Recorded |
+| Audit says the frontend is a React and Vite prototype on mock data while Phase 12/13 records real API wiring | `FRONTEND_AUDIT.md` intro, §4 and §14 versus `PHASES.md` Phase 12 and 13 | Recorded |
+| Audit says no design tokens file exists and components use hardcoded hex while design docs claim tokens | `FRONTEND_AUDIT.md` §1 and §13 versus `README.md` Design section | Recorded |
+| Audit says the role simulator is embedded in `Sidebar.tsx` while AI context requires it to be gated by `VITE_DEV_ROLE_SWITCH` in the user menu | `FRONTEND_AUDIT.md` §3 and §13 versus `docs/AI_CONTEXT.md` | Recorded |
+| Audit finds no `prefers-reduced-motion` handling while design and AI context require reduced motion | `FRONTEND_AUDIT.md` §9, §11 and §13 versus `docs/AI_CONTEXT.md` | Recorded |
+| Audit says no frontend component tests while Phase 13 records 61/61 tests | `FRONTEND_AUDIT.md` §12 versus `PHASES.md` Phase 13 | Recorded |
+| Audit says no lazy-loaded routes and no dedicated 404 page while Phase 13 lists only a chunk-size warning | `FRONTEND_AUDIT.md` §2 and §13 versus `PHASES.md` Phase 13 | Recorded |
+| AI context template says backend is finished through Phase 9 while backend tracker says Phases 0–13 complete | `docs/AI_CONTEXT.md` versus `PHASES.md` backend phases | Recorded |
+| AI context references `docs/DESIGN_SYSTEM.md` as created in Stage 1, but Stage 1 is NOT STARTED and the file is absent | `docs/AI_CONTEXT.md`; this Frontend track | Recorded |
+| Audit says the repository was not a git repository with no commit history, while the current repo is on `main` at `7407cf8` | `FRONTEND_AUDIT.md` intro and evidence summary; current `git log` | Recorded |
