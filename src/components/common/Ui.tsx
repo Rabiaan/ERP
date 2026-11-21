@@ -13,7 +13,7 @@ export function Card({
   as?: 'section' | 'div' | 'article';
 }) {
   return (
-    <Tag className={cn('rounded-[24px] bg-white p-5 shadow-[0_1px_2px_rgba(30,25,80,.04),0_8px_24px_rgba(30,25,80,.05)]', className)}>
+    <Tag className={cn('rounded-card bg-surface p-5 shadow-elevated', className)}>
       {children}
     </Tag>
   );
@@ -34,14 +34,14 @@ export function PageHeader({
     <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {eyebrow ? (
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8B86A8]">
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-copy-faint">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="font-display text-[28px] font-medium leading-tight tracking-[-0.02em] text-[#0E0E12] sm:text-[32px]">
+        <h1 className="font-display text-[28px] font-medium leading-tight tracking-[-0.02em] text-ink sm:text-[32px]">
           {title}
         </h1>
-        {subtitle ? <p className="mt-1 max-w-2xl text-sm text-[#6B6A85]">{subtitle}</p> : null}
+        {subtitle ? <p className="mt-1 max-w-2xl text-sm text-copy-muted">{subtitle}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </header>
@@ -61,7 +61,7 @@ export function PrimaryLink({
     <a
       href={to}
       className={cn(
-        'inline-flex h-12 items-center justify-center rounded-full bg-[#0E0E12] px-6 text-sm font-medium text-white transition hover:bg-[#1C1C24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E12]',
+        'inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 text-sm font-medium text-canvas transition hover:bg-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
         className,
       )}
     >
@@ -92,35 +92,35 @@ export function HeroCard({
   return (
     <Card
       className={cn(
-        'relative overflow-hidden bg-[linear-gradient(160deg,#A9A3F5_0%,#7F77E0_100%)] p-6 text-white',
+        'relative overflow-hidden bg-gradient-to-br from-primary-lilac to-brand p-6 text-on-primary',
         className,
       )}
     >
-      <div className="pointer-events-none absolute -right-12 -top-16 h-52 w-52 rounded-full bg-white/12" />
+      <div className="pointer-events-none absolute -right-12 -top-16 h-52 w-52 rounded-full bg-on-primary/12" />
       <div className="relative flex h-full flex-col">
-        <p className="text-xs font-medium text-white/80">{eyebrow}</p>
-        <p className="mt-1 text-sm text-white/75">{title}</p>
+        <p className="text-xs font-medium text-on-primary/80">{eyebrow}</p>
+        <p className="mt-1 text-sm text-on-primary/75">{title}</p>
         <p className="mt-5 font-display text-[44px] font-medium leading-none tabular-nums">
           {value}
-          {progress ? <span className="text-[26px] text-white/70"> / {max}</span> : null}
+          {progress ? <span className="text-[26px] text-on-primary/70"> / {max}</span> : null}
         </p>
-        {note ? <p className="mt-2 text-xs text-white/80">{note}</p> : null}
+        {note ? <p className="mt-2 text-xs text-on-primary/80">{note}</p> : null}
         {progress ? (
           <div
-            className="mt-5 h-3.5 w-full overflow-hidden rounded-full bg-[repeating-linear-gradient(135deg,rgba(255,255,255,.38)_0_1.5px,transparent_1.5px_5px)] bg-white/20"
+            className="mt-5 h-3.5 w-full overflow-hidden rounded-full bg-[repeating-linear-gradient(135deg,color-mix(in_oklab,var(--color-on-primary)_38%,transparent)_0_1.5px,transparent_1.5px_5px)] bg-on-primary/20"
             role="progressbar"
             aria-valuenow={progress.value}
             aria-valuemin={0}
             aria-valuemax={max}
             aria-label={`${title} progress`}
           >
-            <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
+            <div className="h-full rounded-full bg-on-primary" style={{ width: `${pct}%` }} />
           </div>
         ) : null}
         {cta ? (
           <a
             href={cta.href}
-            className="mt-6 inline-flex h-11 w-fit items-center justify-center rounded-full bg-[#0E0E12] px-5 text-xs font-medium text-white transition hover:bg-[#1C1C24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="mt-6 inline-flex h-11 w-fit items-center justify-center rounded-full bg-ink px-5 text-xs font-medium text-canvas transition hover:bg-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-primary"
           >
             {cta.label}
           </a>
@@ -143,15 +143,15 @@ export function KpiCard({
 }) {
   const content = (
     <>
-      <p className="text-[13px] font-medium text-[#6B6A85]">{label}</p>
-      <p className="mt-3 font-display text-[36px] font-medium leading-none tabular-nums text-[#0E0E12]">
+      <p className="text-[13px] font-medium text-copy-muted">{label}</p>
+      <p className="mt-3 font-display text-[36px] font-medium leading-none tabular-nums text-ink">
         {value}
       </p>
-      {hint ? <p className="mt-2 text-[11px] text-[#9A99AA]">{hint}</p> : null}
+      {hint ? <p className="mt-2 text-[11px] text-copy-faint">{hint}</p> : null}
     </>
   );
   return href ? (
-    <a href={href} className="block rounded-[24px] bg-white p-5 shadow-[0_1px_2px_rgba(30,25,80,.04),0_8px_24px_rgba(30,25,80,.05)] transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7F77E0]">
+    <a href={href} className="block rounded-card bg-surface p-5 shadow-elevated transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
       {content}
     </a>
   ) : (
@@ -181,23 +181,23 @@ export function StatePanel({
     <div
       role={kind === 'error' ? 'alert' : 'status'}
       className={cn(
-        'flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[24px] p-8 text-center',
+        'flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-card p-8 text-center',
         kind === 'future'
-          ? 'border border-dashed border-[#D9D4E9] bg-[repeating-linear-gradient(135deg,rgba(14,14,18,.05)_0_1.5px,transparent_1.5px_5px)]'
-          : 'bg-white shadow-[0_1px_2px_rgba(30,25,80,.04),0_8px_24px_rgba(30,25,80,.05)]',
+          ? 'border border-dashed border-line-strong bg-[repeating-linear-gradient(135deg,color-mix(in_oklab,var(--color-ink)_5%,transparent)_0_1.5px,transparent_1.5px_5px)]'
+          : 'bg-surface shadow-elevated',
       )}
     >
       <div
         className={cn(
           'grid h-11 w-11 place-items-center rounded-full',
-          kind === 'error' ? 'bg-[#FDECEC] text-[#E5484D]' : 'bg-[#F2F0FB] text-[#5F57C4]',
+          kind === 'error' ? 'bg-critical-soft text-critical' : 'bg-brand-soft text-brand',
         )}
       >
         {icon}
       </div>
       <div>
-        <p className="text-sm font-medium text-[#0E0E12]">{title}</p>
-        {message ? <p className="mt-1 max-w-md text-xs text-[#6B6A85]">{message}</p> : null}
+        <p className="text-sm font-medium text-ink">{title}</p>
+        {message ? <p className="mt-1 max-w-md text-xs text-copy-muted">{message}</p> : null}
       </div>
       {action}
     </div>
@@ -212,11 +212,11 @@ export function PillBadge({
   tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 }) {
   const tones = {
-    neutral: 'bg-[#F2F0FB] text-[#4B44A3]',
-    success: 'bg-[#E6F6EE] text-[#2FA36B]',
-    warning: 'bg-[#FFF4DC] text-[#A9751C]',
-    danger: 'bg-[#FDECEC] text-[#C93B40]',
-    info: 'bg-[#E8F2FF] text-[#2962FF]',
+    neutral: 'bg-brand-soft text-brand-hover',
+    success: 'bg-ok-soft text-ok',
+    warning: 'bg-caution-soft text-caution-strong',
+    danger: 'bg-critical-soft text-critical-strong',
+    info: 'bg-inform-soft text-inform',
   } as const;
   return (
     <span className={cn('inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium capitalize', tones[tone])}>
@@ -262,7 +262,7 @@ export function DataGrid<T extends { id?: unknown }>({
 }) {
   if (!rows.length) return <StatePanel title={emptyTitle} message={emptyMessage} />;
   return (
-    <div className="w-full overflow-x-auto rounded-[20px] bg-[#F7F6FC]">
+    <div className="w-full overflow-x-auto rounded-panel bg-muted-surface">
       <table className="w-full min-w-[640px] border-collapse text-left">
         <thead>
           <tr>
@@ -270,7 +270,7 @@ export function DataGrid<T extends { id?: unknown }>({
               <th
                 key={column.key}
                 scope="col"
-                className="whitespace-nowrap px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8B86A8]"
+                className="whitespace-nowrap px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-copy-faint"
               >
                 {column.header}
               </th>
@@ -279,9 +279,9 @@ export function DataGrid<T extends { id?: unknown }>({
         </thead>
         <tbody>
           {rows.map((row, index) => (
-            <tr key={keyFor?.(row, index) ?? String(row.id ?? index)} className="border-t border-[#EDEBF5]">
+            <tr key={keyFor?.(row, index) ?? String(row.id ?? index)} className="border-t border-line">
               {columns.map((column) => (
-                <td key={column.key} className={cn('px-4 py-3 text-xs text-[#3B3A4B] align-middle', column.className)}>
+                <td key={column.key} className={cn('px-4 py-3 text-xs text-ink-soft align-middle', column.className)}>
                   {column.render ? column.render(row) : formatCell((row as Record<string, unknown>)[column.key])}
                 </td>
               ))}
@@ -317,17 +317,17 @@ export function Field({
 }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={htmlFor} className="block text-xs font-medium text-[#4B4A60]">
+      <label htmlFor={htmlFor} className="block text-xs font-medium text-ink-soft">
         {label}
       </label>
       {children}
-      {hint ? <p className="text-[11px] text-[#9A99AA]">{hint}</p> : null}
+      {hint ? <p className="text-[11px] text-copy-faint">{hint}</p> : null}
     </div>
   );
 }
 
 export const inputClass =
-  'h-11 w-full rounded-[14px] border border-[#E4E1EF] bg-white px-3.5 text-sm text-[#0E0E12] outline-none transition placeholder:text-[#B9B9C6] focus:border-[#A9A3F5] focus:ring-2 focus:ring-[#A9A3F5]/25';
+  'h-11 w-full rounded-[14px] border border-line-strong bg-surface px-3.5 text-sm text-ink outline-none transition placeholder:text-copy-faint focus:border-primary-lilac focus:ring-2 focus:ring-primary-lilac/25';
 
 export function Modal({
   open,
@@ -354,13 +354,13 @@ export function Modal({
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#0E0E12]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-6">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-scrim p-0 backdrop-blur-[2px] sm:items-center sm:p-6">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          'max-h-[90vh] w-full overflow-y-auto rounded-t-[24px] bg-white p-5 shadow-2xl sm:rounded-[24px]',
+          'max-h-[90vh] w-full overflow-y-auto rounded-t-card bg-surface p-5 shadow-floating sm:rounded-card',
           wide ? 'sm:max-w-3xl' : 'sm:max-w-lg',
         )}
       >
@@ -372,7 +372,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F5F3FB] text-[#6B6A85] hover:bg-[#EBE8F8]"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-copy-muted hover:bg-primary-100"
           >
             <X className="h-4 w-4" aria-hidden />
           </button>
@@ -420,7 +420,7 @@ export function SearchInput({
       onChange={(event) => onChange(event.target.value)}
       placeholder={placeholder}
       aria-label={placeholder}
-      className={cn(inputClass, 'h-10 max-w-xs rounded-full bg-white/80')}
+      className={cn(inputClass, 'h-10 max-w-xs rounded-full bg-surface/80')}
     />
   );
 }

@@ -9,7 +9,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({ className }) => {
   return (
     <div
       className={cn(
-        'animate-pulse rounded-[8px] bg-[#F7F5FB] border border-[#ECE8F4]/60',
+        'animate-pulse rounded-[8px] bg-muted-surface border border-line/60',
         className
       )}
     />

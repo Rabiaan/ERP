@@ -62,7 +62,7 @@ export const Badge: React.FC<BadgeProps> = ({
 }) => {
   const normalized = (variant || '').toLowerCase().replace(/\s+/g, '-');
 
-  let bgClass = 'bg-[#F4F3F8] text-[#555068]';
+  let bgClass = 'bg-muted-surface text-ink-soft';
   let defaultIcon: React.ReactNode = <span className="w-1.5 h-1.5 rounded-full bg-current" />;
 
   switch (normalized) {
@@ -74,7 +74,7 @@ export const Badge: React.FC<BadgeProps> = ({
     case 'completed':
     case 'on-track':
     case 'hired':
-      bgClass = 'bg-[#E6F6EE] text-[#1D7C4D]';
+      bgClass = 'bg-ok-soft text-ok-strong';
       defaultIcon = <CheckCircle2 className="w-3 h-3 shrink-0" />;
       break;
 
@@ -86,7 +86,7 @@ export const Badge: React.FC<BadgeProps> = ({
     case 'at-risk':
     case 'expiring':
     case 'expiring-soon':
-      bgClass = 'bg-[#FEF5E7] text-[#8A5200]';
+      bgClass = 'bg-caution-soft text-caution-strong';
       defaultIcon = <Clock className="w-3 h-3 shrink-0" />;
       break;
 
@@ -95,7 +95,7 @@ export const Badge: React.FC<BadgeProps> = ({
     case 'expired':
     case 'behind':
     case 'needs-repair':
-      bgClass = 'bg-[#FDECEC] text-[#D32F2F]';
+      bgClass = 'bg-critical-soft text-critical-strong';
       defaultIcon = <XCircle className="w-3 h-3 shrink-0" />;
       break;
 
@@ -103,24 +103,24 @@ export const Badge: React.FC<BadgeProps> = ({
     case 'draft':
     case 'exited':
     case 'decommissioned':
-      bgClass = 'bg-[#F4F3F8] text-[#555068]';
+      bgClass = 'bg-muted-surface text-ink-soft';
       defaultIcon = <MinusCircle className="w-3 h-3 shrink-0" />;
       break;
 
     case 'remote':
-      bgClass = 'bg-[#EAF1FC] text-[#2962FF]';
+      bgClass = 'bg-inform-soft text-inform';
       defaultIcon = <Laptop className="w-3 h-3 shrink-0" />;
       break;
 
     case 'open':
     case 'purple':
-      bgClass = 'bg-[#EFE9FE] text-[#5F57C4]';
+      bgClass = 'bg-brand-soft text-brand';
       defaultIcon = <Sparkles className="w-3 h-3 shrink-0" />;
       break;
 
     default:
-      bgClass = 'bg-[#F4F3F8] text-[#555068]';
-      defaultIcon = <span className="w-1.5 h-1.5 rounded-full bg-[#6B6A85]" />;
+      bgClass = 'bg-muted-surface text-ink-soft';
+      defaultIcon = <span className="w-1.5 h-1.5 rounded-full bg-copy-muted" />;
   }
 
   const iconToRender = customIcon !== undefined ? customIcon : defaultIcon;

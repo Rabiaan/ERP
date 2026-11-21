@@ -26,7 +26,7 @@ export const Pagination: React.FC<PaginationProps> = ({
   const endItem = Math.min(currentPage * pageSize, totalItems);
 
   return (
-    <div className={`flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6B647F] px-2 py-3 ${className || ''}`}>
+    <div className={`flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-copy-muted px-2 py-3 ${className || ''}`}>
       <div className="flex items-center gap-2">
         <span>Rows per page:</span>
         <div className="w-20">
@@ -41,9 +41,9 @@ export const Pagination: React.FC<PaginationProps> = ({
             <option value={100}>100</option>
           </Select>
         </div>
-        <span className="text-[#928BA6] ml-2">
-          Showing <span className="font-semibold text-[#1F1A2E] tabular-nums">{startItem}–{endItem}</span> of{' '}
-          <span className="font-semibold text-[#1F1A2E] tabular-nums">{totalItems}</span>
+        <span className="text-copy-faint ml-2">
+          Showing <span className="font-semibold text-ink tabular-nums">{startItem}–{endItem}</span> of{' '}
+          <span className="font-semibold text-ink tabular-nums">{totalItems}</span>
         </span>
       </div>
 
@@ -57,7 +57,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         >
           <ChevronLeft className="w-4 h-4" />
         </Button>
-        <span className="px-2 text-xs font-medium text-[#1F1A2E]">
+        <span className="px-2 text-xs font-medium text-ink">
           Page {currentPage} of {Math.max(1, totalPages)}
         </span>
         <Button

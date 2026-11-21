@@ -13,18 +13,18 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         <select
           ref={ref}
           className={cn(
-            'w-full h-10 pl-3.5 pr-9 bg-white text-[#1F1A2E] text-sm appearance-none cursor-pointer',
-            'rounded-[12px] border border-[#DCD5EA] transition-all duration-150',
-            'focus:outline-none focus:border-[#8B5CF6] focus:ring-3 focus:ring-[#8B5CF6]/25',
-            'disabled:bg-[#F7F5FB] disabled:text-[#928BA6] disabled:cursor-not-allowed',
-            error && 'border-[#B91C1C] focus:border-[#B91C1C] focus:ring-[#B91C1C]/20',
+            'w-full h-10 pl-3.5 pr-9 bg-surface text-ink text-sm appearance-none cursor-pointer',
+            'rounded-[12px] border border-line-strong transition-all duration-150',
+            'focus:outline-none focus:border-brand focus:ring-3 focus:ring-brand/25',
+            'disabled:bg-muted-surface disabled:text-copy-faint disabled:cursor-not-allowed',
+            error && 'border-critical-strong focus:border-critical-strong focus:ring-critical-strong/20',
             className
           )}
           {...props}
         >
           {children}
         </select>
-        <ChevronDown className="w-4 h-4 text-[#928BA6] absolute right-3 pointer-events-none" />
+        <ChevronDown className="w-4 h-4 text-copy-faint absolute right-3 pointer-events-none" />
       </div>
     );
   }
@@ -42,11 +42,11 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         ref={ref}
         rows={rows}
         className={cn(
-          'w-full p-3 bg-white text-[#1F1A2E] placeholder:text-[#928BA6] text-sm',
-          'rounded-[12px] border border-[#DCD5EA] transition-all duration-150',
-          'focus:outline-none focus:border-[#8B5CF6] focus:ring-3 focus:ring-[#8B5CF6]/25',
-          'disabled:bg-[#F7F5FB] disabled:text-[#928BA6] disabled:cursor-not-allowed resize-y',
-          error && 'border-[#B91C1C] focus:border-[#B91C1C] focus:ring-[#B91C1C]/20',
+          'w-full p-3 bg-surface text-ink placeholder:text-copy-faint text-sm',
+          'rounded-[12px] border border-line-strong transition-all duration-150',
+          'focus:outline-none focus:border-brand focus:ring-3 focus:ring-brand/25',
+          'disabled:bg-muted-surface disabled:text-copy-faint disabled:cursor-not-allowed resize-y',
+          error && 'border-critical-strong focus:border-critical-strong focus:ring-critical-strong/20',
           className
         )}
         {...props}
@@ -76,21 +76,21 @@ export const FormField: React.FC<FormFieldProps> = ({
   return (
     <div className={cn('flex flex-col gap-1.5 w-full', className)}>
       {label && (
-        <label className="text-xs font-semibold text-[#1F1A2E] flex items-center justify-between">
+        <label className="text-xs font-semibold text-ink flex items-center justify-between">
           <span>
             {label}
-            {required && <span className="text-[#B91C1C] ml-1">*</span>}
+            {required && <span className="text-critical-strong ml-1">*</span>}
           </span>
         </label>
       )}
       {children}
       {error ? (
-        <p className="text-xs text-[#B91C1C] flex items-center gap-1 mt-0.5" role="alert">
+        <p className="text-xs text-critical-strong flex items-center gap-1 mt-0.5" role="alert">
           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
           <span>{error}</span>
         </p>
       ) : helperText ? (
-        <p className="text-xs text-[#928BA6] mt-0.5">{helperText}</p>
+        <p className="text-xs text-copy-faint mt-0.5">{helperText}</p>
       ) : null}
     </div>
   );

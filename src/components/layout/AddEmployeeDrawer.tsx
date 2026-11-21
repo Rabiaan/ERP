@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Drawer } from '../ui/Drawer';
+import { SideDrawer } from '../../motion';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 import { Select, FormField } from '../ui/FormField';
@@ -115,12 +115,12 @@ export const AddEmployeeDrawer: React.FC = () => {
   };
 
   return (
-    <Drawer
-      isOpen={isAddEmployeeDrawerOpen}
+    <SideDrawer
+      open={isAddEmployeeDrawerOpen}
       onClose={() => setIsAddEmployeeDrawerOpen(false)}
-      title="Add New Employee"
-      description="Create a new official profile in Northwind Studios HR directory."
-      size="lg"
+      title="Add new employee"
+      description="Create a new official profile in the HR directory."
+      width="520px"
       footer={
         <>
           <Button
@@ -309,6 +309,6 @@ export const AddEmployeeDrawer: React.FC = () => {
           </div>
         </div>
       </form>
-    </Drawer>
+    </SideDrawer>
   );
 };

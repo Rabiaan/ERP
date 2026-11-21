@@ -33,21 +33,21 @@ export const Avatar: React.FC<AvatarProps> = ({
   };
 
   const statusColors = {
-    online: 'bg-[#15803D]',
-    busy: 'bg-[#B91C1C]',
-    away: 'bg-[#B45309]',
-    offline: 'bg-[#928BA6]',
+    online: 'bg-ok-strong',
+    busy: 'bg-critical-strong',
+    away: 'bg-caution-strong',
+    offline: 'bg-copy-faint',
   };
 
   return (
     <div className={cn('relative inline-flex shrink-0 select-none', className)}>
       <div
         className={cn(
-          'rounded-full overflow-hidden flex items-center justify-center font-semibold border border-[#E0D6FD]/80 shadow-xs',
+          'rounded-full overflow-hidden flex items-center justify-center font-semibold border border-line-strong/80 shadow-xs',
           sizes[size],
           !src || imageError
-            ? 'bg-[#EFE9FE] text-[#5B21B6]'
-            : 'bg-[#F7F5FB]'
+            ? 'bg-brand-soft text-brand-hover'
+            : 'bg-muted-surface'
         )}
       >
         {src && !imageError ? (
@@ -65,7 +65,7 @@ export const Avatar: React.FC<AvatarProps> = ({
       {status && (
         <span
           className={cn(
-            'absolute bottom-0 right-0 rounded-full border-2 border-white',
+            'absolute bottom-0 right-0 rounded-full border-2 border-surface',
             size === 'sm' || size === 'md' ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5',
             statusColors[status]
           )}

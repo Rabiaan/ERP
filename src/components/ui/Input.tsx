@@ -12,7 +12,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="relative flex items-center w-full">
         {leftIcon && (
-          <div className="absolute left-3 text-[#928BA6] pointer-events-none flex items-center justify-center">
+          <div className="absolute left-3 text-copy-faint pointer-events-none flex items-center justify-center">
             {leftIcon}
           </div>
         )}
@@ -20,11 +20,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           type={type}
           className={cn(
-            'w-full h-10 px-3.5 bg-white text-[#1F1A2E] placeholder:text-[#928BA6] text-sm',
-            'rounded-[12px] border border-[#DCD5EA] transition-all duration-150',
-            'focus:outline-none focus:border-[#8B5CF6] focus:ring-3 focus:ring-[#8B5CF6]/25',
-            'disabled:bg-[#F7F5FB] disabled:text-[#928BA6] disabled:cursor-not-allowed',
-            error && 'border-[#B91C1C] focus:border-[#B91C1C] focus:ring-[#B91C1C]/20',
+            'w-full h-10 px-3.5 bg-surface text-ink placeholder:text-copy-faint text-sm',
+            'rounded-[12px] border border-line-strong transition-all duration-150',
+            'focus:outline-none focus:border-brand focus:ring-3 focus:ring-brand/25',
+            'disabled:bg-muted-surface disabled:text-copy-faint disabled:cursor-not-allowed',
+            error && 'border-critical-strong focus:border-critical-strong focus:ring-critical-strong/20',
             leftIcon && 'pl-9',
             rightIcon && 'pr-9',
             className
@@ -32,7 +32,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {rightIcon && (
-          <div className="absolute right-3 text-[#928BA6] flex items-center justify-center">
+          <div className="absolute right-3 text-copy-faint flex items-center justify-center">
             {rightIcon}
           </div>
         )}

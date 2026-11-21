@@ -47,10 +47,10 @@ export function Table<T>({
   const isPartiallySelected = selectedIds.length > 0 && selectedIds.length < data.length;
 
   return (
-    <div className={cn('w-full overflow-x-auto rounded-[16px] border border-[#ECE8F4] bg-white', className)}>
+    <div className={cn('w-full overflow-x-auto rounded-[16px] border border-line bg-surface', className)}>
       <table className="w-full text-left text-sm border-collapse">
         <thead>
-          <tr className="bg-[#F7F4FF] border-b border-[#ECE8F4] text-[#6B647F]">
+          <tr className="bg-violet-surface border-b border-line text-copy-muted">
             {onSelectRow && onSelectAll && (
               <th className="w-12 px-4 py-3.5 text-center">
                 <input
@@ -61,7 +61,7 @@ export function Table<T>({
                   }}
                   onChange={onSelectAll}
                   aria-label="Select all rows"
-                  className="rounded-[4px] border-[#DCD5EA] text-[#6D28D9] focus:ring-[#8B5CF6]/30 cursor-pointer w-4 h-4"
+                  className="rounded-[4px] border-line-strong text-brand focus:ring-brand/30 cursor-pointer w-4 h-4"
                 />
               </th>
             )}
@@ -73,9 +73,9 @@ export function Table<T>({
                   style={{ width: col.width }}
                   onClick={() => col.sortable && onSort?.(col.key)}
                   className={cn(
-                    'px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#6B647F] select-none whitespace-nowrap',
+                    'px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-copy-muted select-none whitespace-nowrap',
                     col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left',
-                    col.sortable && 'cursor-pointer hover:text-[#1F1A2E]',
+                    col.sortable && 'cursor-pointer hover:text-ink',
                     col.className
                   )}
                 >
@@ -87,12 +87,12 @@ export function Table<T>({
                   >
                     <span>{col.header}</span>
                     {col.sortable && (
-                      <span className="text-[#928BA6]">
+                      <span className="text-copy-faint">
                         {isSorted ? (
                           sortDirection === 'asc' ? (
-                            <ChevronUp className="w-3.5 h-3.5 text-[#6D28D9]" />
+                            <ChevronUp className="w-3.5 h-3.5 text-brand" />
                           ) : (
-                            <ChevronDown className="w-3.5 h-3.5 text-[#6D28D9]" />
+                            <ChevronDown className="w-3.5 h-3.5 text-brand" />
                           )
                         ) : (
                           <ChevronsUpDown className="w-3.5 h-3.5 opacity-50" />
@@ -105,15 +105,15 @@ export function Table<T>({
             })}
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#ECE8F4]">
+        <tbody className="divide-y divide-line">
           {isLoading ? (
             <tr>
               <td
                 colSpan={columns.length + (onSelectRow ? 1 : 0)}
-                className="p-8 text-center text-[#6B647F]"
+                className="p-8 text-center text-copy-muted"
               >
                 <div className="flex flex-col items-center justify-center gap-2">
-                  <div className="w-6 h-6 border-2 border-[#8B5CF6] border-t-transparent rounded-full animate-spin" />
+                  <div className="w-6 h-6 border-2 border-brand border-t-transparent rounded-full animate-spin" />
                   <span className="text-xs">Loading records...</span>
                 </div>
               </td>
@@ -125,7 +125,7 @@ export function Table<T>({
                 className="p-10 text-center"
               >
                 {emptyState || (
-                  <div className="text-xs text-[#928BA6]">No records found</div>
+                  <div className="text-xs text-copy-faint">No records found</div>
                 )}
               </td>
             </tr>
@@ -142,8 +142,8 @@ export function Table<T>({
                     'min-h-[52px] transition-colors duration-100 group',
                     onRowClick && 'cursor-pointer',
                     isSelected
-                      ? 'bg-[#F7F4FF] relative after:absolute after:left-0 after:top-0 after:bottom-0 after:w-[3px] after:bg-[#8B5CF6]'
-                      : 'hover:bg-[#F7F4FF]/60'
+                      ? 'bg-violet-surface relative after:absolute after:left-0 after:top-0 after:bottom-0 after:w-[3px] after:bg-brand'
+                      : 'hover:bg-violet-surface/60'
                   )}
                 >
                   {onSelectRow && onSelectAll && (
@@ -156,7 +156,7 @@ export function Table<T>({
                         checked={isSelected}
                         onChange={() => onSelectRow(id)}
                         aria-label={`Select row ${id}`}
-                        className="rounded-[4px] border-[#DCD5EA] text-[#6D28D9] focus:ring-[#8B5CF6]/30 cursor-pointer w-4 h-4"
+                        className="rounded-[4px] border-line-strong text-brand focus:ring-brand/30 cursor-pointer w-4 h-4"
                       />
                     </td>
                   )}
@@ -164,7 +164,7 @@ export function Table<T>({
                     <td
                       key={col.key}
                       className={cn(
-                        'px-4 py-3 text-xs text-[#1F1A2E]',
+                        'px-4 py-3 text-xs text-ink',
                         col.align === 'right'
                           ? 'text-right tabular-nums'
                           : col.align === 'center'

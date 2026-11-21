@@ -144,6 +144,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const id = ++bootId.current;
     setStatus('booting');
     setError(null);
+    if ((import.meta.env.DEV || import.meta.env.VITE_MOTION_GALLERY === 'true') && window.location.pathname === '/dev/motion') {
+      if (id !== bootId.current) return;
+      setUser(null);
+      setPlatform(null);
+      setWorkspace(null);
+      setStatus('guest');
+      return;
+    }
     try {
       const pathRealm = realmFromPath();
       const realms: Realm[] = pathRealm === 'tenant'

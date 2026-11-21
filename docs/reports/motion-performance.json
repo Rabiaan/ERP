@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-11-21T16:55:20.400Z",
+  "baseUrl": "http://localhost:3000",
+  "scenarios": [
+    {
+      "scenario": "drawer-20x",
+      "cls": 0,
+      "longTasks": []
+    },
+    {
+      "scenario": "route-history",
+      "cls": 0,
+      "longTasks": []
+    },
+    {
+      "scenario": "resize-mid-animation",
+      "cls": 0,
+      "longTasks": []
+    },
+    {
+      "scenario": "reduced-motion",
+      "cls": 0,
+      "longTasks": []
+    }
+  ]
+}

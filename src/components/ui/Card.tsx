@@ -16,11 +16,11 @@ export const Card: React.FC<CardProps> = ({
   return (
     <div
       className={cn(
-        'rounded-[24px] transition-all duration-200',
-        frosted ? 'bg-white/75 backdrop-blur-md' : 'bg-white',
-        'shadow-[0_1px_2px_rgba(30,25,80,0.04),0_8px_24px_rgba(30,25,80,0.05)]',
+        'rounded-card transition-all duration-200',
+        frosted ? 'bg-surface/75 backdrop-blur-md' : 'bg-surface',
+        'shadow-elevated',
         hoverable &&
-          'hover:shadow-[0_4px_12px_rgba(30,25,80,0.06),0_12px_32px_rgba(30,25,80,0.09)] hover:-translate-y-0.5 cursor-pointer',
+          'hover:shadow-floating hover:-translate-y-0.5 cursor-pointer',
         className
       )}
       {...props}
@@ -37,13 +37,13 @@ export const CardHeader: React.FC<HTMLAttributes<HTMLDivElement>> = ({ className
 );
 
 export const CardTitle: React.FC<HTMLAttributes<HTMLHeadingElement>> = ({ className, children, ...props }) => (
-  <h3 className={cn('text-[15px] font-medium text-[#0E0E12] tracking-tight', className)} {...props}>
+  <h3 className={cn('text-[15px] font-medium text-ink tracking-tight', className)} {...props}>
     {children}
   </h3>
 );
 
 export const CardDescription: React.FC<HTMLAttributes<HTMLParagraphElement>> = ({ className, children, ...props }) => (
-  <p className={cn('text-xs text-[#7C7C8A] mt-0.5 font-normal', className)} {...props}>
+  <p className={cn('text-xs text-copy-muted mt-0.5 font-normal', className)} {...props}>
     {children}
   </p>
 );
@@ -55,7 +55,7 @@ export const CardContent: React.FC<HTMLAttributes<HTMLDivElement>> = ({ classNam
 );
 
 export const CardFooter: React.FC<HTMLAttributes<HTMLDivElement>> = ({ className, children, ...props }) => (
-  <div className={cn('p-5 pt-3 border-t border-[#ECEBF3]/60 flex items-center justify-between', className)} {...props}>
+  <div className={cn('p-5 pt-3 border-t border-line/60 flex items-center justify-between', className)} {...props}>
     {children}
   </div>
 );

@@ -27,16 +27,16 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-medium transition-all duration-150 rounded-full select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5F57C4] focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none cursor-pointer';
+      'inline-flex items-center justify-center font-medium transition-all duration-150 rounded-full select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none cursor-pointer';
 
     const variants = {
       // Pillio single black CTA
-      primary: 'bg-[#0E0E12] text-white hover:bg-[#1C1C24] active:bg-[#000000] shadow-sm',
+      primary: 'bg-ink text-canvas hover:bg-ink-soft active:brightness-90 shadow-sm',
       secondary:
-        'bg-white text-[#0E0E12] border border-[#ECEBF3] hover:bg-[#F6F5FB] hover:border-[#D5D1F8] active:bg-[#E7E5FB]',
-      ghost: 'bg-transparent text-[#7C7C8A] hover:bg-[#F6F5FB] hover:text-[#0E0E12]',
-      danger: 'bg-[#E5484D] text-white hover:bg-[#D93D42] active:bg-[#B91C1C]',
-      link: 'bg-transparent text-[#5F57C4] hover:text-[#7A72DD] hover:underline p-0 h-auto font-medium rounded-none',
+        'bg-surface text-ink border border-line hover:bg-soft hover:border-line-strong active:bg-primary-100',
+      ghost: 'bg-transparent text-copy-muted hover:bg-soft hover:text-ink',
+      danger: 'bg-critical text-canvas hover:bg-critical-strong active:brightness-90',
+      link: 'bg-transparent text-brand hover:text-brand-hover hover:underline p-0 h-auto font-medium rounded-none',
     };
 
     const sizes = {

@@ -3,10 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
+import { MotionProvider } from './motion';
 import { AppShell } from './components/shell/AppShell';
 import { PermissionGate, StatePanel } from './components/common/Ui';
 import { platformNav, workspaceNav, HR_LEGACY_ROUTES } from './lib/nav';
@@ -40,6 +42,7 @@ import {
 import { EmployeeDetailPage } from './pages/EmployeeDetailPage';
 
 const MODULE_KEYS: ModuleKey[] = ['hr', 'retail', 'school', 'accounts'];
+const MotionGallery = React.lazy(() => import('./pages/dev/MotionGallery'));
 
 const RESOURCE_TITLES: Record<string, string> = {
   products: 'Products',
@@ -203,6 +206,7 @@ function WorkspaceRoute() {
               key === 'retail' ? <DuplicateBillPage /> : <WorkspaceFallbackPage />
             }
           />
+          {key === 'hr' ? <Route path="settings" element={<HrPrototypeRoute screen="settings" />} /> : null}
           {HR_LEGACY_ROUTES.filter((screen) => screen !== 'settings').map((screen) => (
             <Route
               key={screen}
@@ -237,25 +241,39 @@ function LegacyEmployeeAlias() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <AppProvider>
-          <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/accept-invite" element={<AcceptInvitePage />} />
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <ThemeProvider>
+        <AuthProvider>
+          <AppProvider>
+            <MotionProvider>
+              <Routes>
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/accept-invite" element={<AcceptInvitePage />} />
+                <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
-            <Route path="/platform/*" element={<PlatformRoute />} />
-            <Route path="/w/:module/*" element={<WorkspaceRoute />} />
+                <Route path="/platform/*" element={<PlatformRoute />} />
+                <Route path="/w/:module/*" element={<WorkspaceRoute />} />
 
-            <Route path="/" element={<HomeRedirect />} />
-            <Route path="employees/:id" element={<LegacyEmployeeAlias />} />
-            {HR_LEGACY_ROUTES.map((screen) => (
-              <Route key={screen} path={screen} element={<LegacyAlias />} />
-            ))}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </AppProvider>
-      </AuthProvider>
+                <Route path="/" element={<HomeRedirect />} />
+                <Route path="employees/:id" element={<LegacyEmployeeAlias />} />
+                {HR_LEGACY_ROUTES.map((screen) => (
+                  <Route key={screen} path={screen} element={<LegacyAlias />} />
+                ))}
+                {import.meta.env.DEV || import.meta.env.VITE_MOTION_GALLERY === 'true' ? (
+                  <Route
+                    path="/dev/motion"
+                    element={
+                      <Suspense fallback={<FullPageState title="Loading motion gallery" />}>
+                        <MotionGallery />
+                      </Suspense>
+                    }
+                  />
+                ) : null}
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </MotionProvider>
+          </AppProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

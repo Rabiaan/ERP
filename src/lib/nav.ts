@@ -1,3 +1,4 @@
+import type { ModuleKey } from '../api/types';
 import {
   Activity,
   BadgeDollarSign,
@@ -41,6 +42,8 @@ export interface NavItem {
   permission?: string;
   children?: NavItem[];
   end?: boolean;
+  moduleKey?: ModuleKey;
+  badge?: 'leave';
 }
 
 export interface NavSection {
@@ -115,20 +118,60 @@ export function workspaceNav(module: string): NavSection[] {
   if (module === 'hr') {
     return [
       {
-        title: 'People',
+        title: 'Overview',
         items: [
           { to: '/w/hr/dashboard', label: 'Dashboard', icon: LayoutDashboard, permission: 'hr.dashboard.view', end: true },
+        ],
+      },
+      {
+        title: 'People',
+        items: [
           { to: '/w/hr/employees', label: 'Employees', icon: Users, permission: 'hr.employees.view' },
-          { to: '/w/hr/org-chart', label: 'Org chart', icon: Waypoints, permission: 'hr.employees.view' },
+          { to: '/w/hr/org-chart', label: 'Org Chart', icon: Waypoints, permission: 'hr.employees.view' },
           { to: '/w/hr/onboarding', label: 'Onboarding', icon: BriefcaseBusiness, permission: 'hr.employees.view' },
+        ],
+      },
+      {
+        title: 'Time',
+        items: [
           { to: '/w/hr/attendance', label: 'Attendance', icon: Clock3, permission: 'hr.attendance.view' },
-          { to: '/w/hr/leave', label: 'Leave', icon: CalendarCheck, permission: 'hr.leave.view' },
-          { to: '/w/hr/payroll', label: 'Payroll', icon: Wallet, permission: 'hr.payroll.view' },
+          { to: '/w/hr/leave', label: 'Leave', icon: CalendarCheck, permission: 'hr.leave.view', badge: 'leave' },
+        ],
+      },
+      {
+        title: 'Payroll',
+        items: [
+          { to: '/w/hr/payroll', label: 'Pay Runs', icon: Wallet, permission: 'hr.payroll.view' },
+        ],
+      },
+      {
+        title: 'Talent',
+        items: [
           { to: '/w/hr/recruitment', label: 'Recruitment', icon: UserCog, permission: 'hr.job_openings.view' },
-          { to: '/w/hr/performance', label: 'Performance', icon: BarChart3, permission: 'hr.goals.view' },
-          { to: '/w/hr/workplace', label: 'Workplace', icon: Building2, permission: 'hr.documents.view' },
+        ],
+      },
+      {
+        title: 'Performance',
+        items: [
+          { to: '/w/hr/performance', label: 'Goals & Reviews', icon: BarChart3, permission: 'hr.goals.view' },
+        ],
+      },
+      {
+        title: 'Workplace',
+        items: [
+          { to: '/w/hr/workplace', label: 'Workplace & Ops', icon: Building2, permission: 'hr.documents.view' },
+        ],
+      },
+      {
+        title: 'Insights',
+        items: [
           { to: '/w/hr/reports', label: 'Reports', icon: FileSpreadsheet, permission: 'hr.reports.export' },
-          { to: '/w/hr/administration/users', label: 'Administration', icon: Settings2, children: adminSubmenu('hr') },
+        ],
+      },
+      {
+        title: 'Settings',
+        items: [
+          { to: '/w/hr/settings', label: 'Settings', icon: Settings2 },
         ],
       },
     ];

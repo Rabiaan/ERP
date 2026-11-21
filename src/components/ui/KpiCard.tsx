@@ -41,15 +41,15 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   return (
     <Card
       className={cn(
-        'p-5 flex flex-col justify-between relative overflow-hidden group hover:shadow-[0_12px_28px_rgba(30,25,80,0.07)] transition-all',
+        'p-5 flex flex-col justify-between relative overflow-hidden group hover:shadow-floating transition-all',
         onClick && 'cursor-pointer',
         className
       )}
       onClick={onClick}
     >
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-[13px] font-medium text-[#6B6A85]">
-          {icon && <span className="text-[#8D86EA] shrink-0">{icon}</span>}
+        <div className="flex items-center gap-2 text-[13px] font-medium text-copy-muted">
+          {icon && <span className="text-brand shrink-0">{icon}</span>}
           <span>{label}</span>
         </div>
         <button
@@ -59,34 +59,34 @@ export const KpiCard: React.FC<KpiCardProps> = ({
             e.stopPropagation();
             onOptionsClick?.();
           }}
-          className="text-[#6B6A85] hover:text-[#524E65] p-1 rounded-full transition-colors"
+          className="text-copy-muted hover:text-ink-soft p-1 rounded-full transition-colors"
         >
           <MoreHorizontal className="w-4 h-4" />
         </button>
       </div>
 
       <div className="my-3 flex items-baseline gap-2">
-        <div className="text-[34px] lg:text-[38px] font-medium text-[#0E0E12] tracking-tight tabular-nums leading-none">
+        <div className="text-[34px] lg:text-[38px] font-medium text-ink tracking-tight tabular-nums leading-none">
           {value}
         </div>
         {unit && (
-          <span className="text-lg font-normal text-[#6B6A85] tracking-tight">
+          <span className="text-lg font-normal text-copy-muted tracking-tight">
             {unit}
           </span>
         )}
       </div>
 
-      <div className="flex items-center justify-between text-xs text-[#6B6A85] pt-1">
+      <div className="flex items-center justify-between text-xs text-copy-muted pt-1">
         <div className="flex items-center gap-2">
           {delta && (
             <span
               className={cn(
                 'inline-flex items-center gap-1 font-medium px-2 py-0.5 rounded-full select-none text-[12px]',
                 isPositive
-                  ? 'bg-[#E6F6EE] text-[#1D7C4D]'
+                  ? 'bg-ok-soft text-ok-strong'
                   : delta.trend === 'neutral'
-                  ? 'bg-[#F4F3F8] text-[#555068]'
-                  : 'bg-[#FDECEC] text-[#D32F2F]'
+                  ? 'bg-muted-surface text-ink-soft'
+                  : 'bg-critical-soft text-critical-strong'
               )}
             >
               {delta.trend === 'up' ? (
@@ -111,7 +111,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
                 <div
                   key={idx}
                   style={{ height: `${Math.max(20, heightPercent)}%` }}
-                  className="w-1.5 rounded-full bg-[#E3E1F5] group-hover:bg-[#8D86EA] transition-colors"
+                  className="w-1.5 rounded-full bg-line-strong group-hover:bg-brand transition-colors"
                 />
               );
             })}
@@ -153,17 +153,17 @@ export const HeroKpiCard: React.FC<HeroKpiCardProps> = ({
   return (
     <div
       className={cn(
-        'relative rounded-[24px] p-6 text-white overflow-hidden shadow-[0_1px_2px_rgba(55,48,110,0.10),0_10px_24px_rgba(127,119,224,0.16)] ring-1 ring-inset ring-white/25 flex flex-col justify-between min-h-[170px]',
-        'bg-gradient-to-br from-[#A9A3F5] to-[#7F77E0]',
+        'relative rounded-[24px] p-6 text-on-primary overflow-hidden shadow-elevated ring-1 ring-inset ring-on-primary/25 flex flex-col justify-between min-h-[170px]',
+        'bg-gradient-to-br from-primary-lilac to-brand',
         className
       )}
     >
       {/* Background soft glow */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-white/[0.06] rounded-full blur-3xl pointer-events-none transform translate-x-12 -translate-y-12" />
+      <div className="absolute top-0 right-0 w-64 h-64 bg-on-primary/[0.06] rounded-full blur-3xl pointer-events-none transform translate-x-12 -translate-y-12" />
 
       {/* Header */}
       <div className="flex items-center justify-between relative z-10">
-        <div className="flex items-center gap-2 text-white/90 text-sm font-medium">
+        <div className="flex items-center gap-2 text-on-primary/90 text-sm font-medium">
           {icon}
           <span>{label}</span>
         </div>
@@ -171,7 +171,7 @@ export const HeroKpiCard: React.FC<HeroKpiCardProps> = ({
           type="button"
           aria-label="Options"
           onClick={onOptionsClick}
-          className="text-white/70 hover:text-white p-1 rounded-full transition-colors"
+          className="text-on-primary/70 hover:text-on-primary p-1 rounded-full transition-colors"
         >
           <MoreHorizontal className="w-5 h-5" />
         </button>
@@ -184,34 +184,34 @@ export const HeroKpiCard: React.FC<HeroKpiCardProps> = ({
             {value}
           </span>
           {unit && (
-            <span className="text-xl lg:text-2xl text-white/75 font-normal">
+            <span className="text-xl lg:text-2xl text-on-primary/75 font-normal">
               {unit}
             </span>
           )}
           {subtitle && (
-            <span className="ml-3 text-xs text-white/80 font-medium px-2 py-0.5 bg-white/20 rounded-full backdrop-blur-xs">
+            <span className="ml-3 text-xs text-on-primary/80 font-medium px-2 py-0.5 bg-on-primary/20 rounded-full backdrop-blur-xs">
               {subtitle}
             </span>
           )}
         </div>
 
         {detailRight && (
-          <div className="text-right text-xs text-white/90">
-            <div className="font-medium text-white text-[13px]">{detailRight.title}</div>
-            {detailRight.time && <div className="text-white/75 text-[12px]">{detailRight.time}</div>}
+          <div className="text-right text-xs text-on-primary/90">
+            <div className="font-medium text-on-primary text-[13px]">{detailRight.title}</div>
+            {detailRight.time && <div className="text-on-primary/75 text-[12px]">{detailRight.time}</div>}
           </div>
         )}
       </div>
 
       {/* Progress pill with hatched pattern */}
       <div className="relative z-10 mt-1">
-        <div className="w-full h-3.5 bg-white/25 rounded-full p-0.5 overflow-hidden flex items-center">
+        <div className="w-full h-3.5 bg-on-primary/25 rounded-full p-0.5 overflow-hidden flex items-center">
           <div
-            className="h-full bg-white rounded-full transition-all duration-500 shadow-xs"
+            className="h-full bg-on-primary rounded-full transition-all duration-500 shadow-xs"
             style={{ width: `${clampedPercent}%` }}
           />
           <div
-            className="h-full flex-1 rounded-r-full hatch-pattern-white opacity-60 ml-0.5"
+            className="h-full flex-1 rounded-r-full bg-[repeating-linear-gradient(135deg,color-mix(in_oklab,var(--color-on-primary)_38%,transparent)_0_1.5px,transparent_1.5px_5px)] opacity-60 ml-0.5"
           />
         </div>
       </div>
