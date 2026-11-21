@@ -212,7 +212,7 @@ Migration `0008` carries custom initial grants through asynchronous provisioning
 ## Current position
 
 Backend Phases 0–13 are complete and pushed on `main` at `7407cf8`. The frontend redesign track below
-starts from the baseline captured in `FRONTEND_AUDIT.md`; F0, F1 and F2 are DONE and F3–F7 are NOT STARTED.
+starts from the baseline captured in `FRONTEND_AUDIT.md`; F0, F1, F2 and F4 are DONE and F3, F5–F7 are NOT STARTED.
 
 ---
 
@@ -228,7 +228,7 @@ The audit did not execute F1–F7, so their score is 0% even where it confirms a
 | F1 | Shell, sidebar and motion foundation | Redesigned shell, sidebar and reusable motion foundation pass the stage checklist and have a stage report | DONE | 100% (3 of 3 checklist items evidenced in `docs/reports/STAGE_1_REPORT.md`) | `0a98d4b`; `docs/reports/STAGE_1_REPORT.md` | 2026-11-21 |
 | F2 | Platform console | All 10 platform console screens pass the stage checklist and have a stage report | DONE | 100% (10 of 10 checklist items evidenced in `docs/reports/STAGE_2_REPORT.md`) | `78bbff1`; `docs/reports/STAGE_2_REPORT.md` | 2026-11-21 |
 | F3 | HR workspace | All 11 HR pages pass all 5 sub-checks and have a stage report | NOT STARTED | 0% (0 of 55 sub-checks evidenced; audit §2, §4, §9 and §13 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
-| F4 | Retail workspace | All 14 Retail screens and flows pass the stage checklist and have a stage report | NOT STARTED | 0% (0 of 14 items evidenced; audit §2, §9 and §13 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
+| F4 | Retail workspace | All 14 Retail screens and flows pass the stage checklist and have a stage report | DONE | 100% (14 of 14 checklist items evidenced in `docs/reports/STAGE_4_REPORT.md`) | `68d06a7`; `docs/reports/STAGE_4_REPORT.md` | 2026-11-21 |
 | F5 | School workspace | All 14 School screens pass the stage checklist and have a stage report | NOT STARTED | 0% (0 of 14 items evidenced; audit §2, §9 and §13 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
 | F6 | Accounts workspace and Admin area | All 14 Accounts and Admin screens pass the stage checklist and have a stage report | NOT STARTED | 0% (0 of 14 items evidenced; audit §2, §9 and §13 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
 | F7 | Polish and verification | All 10 verification items pass and a final stage report exists | NOT STARTED | 0% (0 of 10 items evidenced; audit §12 and §13 list baseline QA and gaps only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
@@ -275,20 +275,20 @@ prompt explicitly says otherwise. The audit baseline must not be mistaken for st
 
 ### F4 checklist
 
-- [ ] Retail dashboard — redesigned and verified.
-- [ ] Products — redesigned and verified.
-- [ ] Customers — redesigned and verified.
-- [ ] Vendors — redesigned and verified.
-- [ ] Stock — redesigned and verified.
-- [ ] Expenses — redesigned and verified.
-- [ ] Duplicate Bill — redesigned and verified.
-- [ ] Invoice — redesigned and verified.
-- [ ] Sales View — redesigned and verified.
-- [ ] Itemwise Refund — redesigned and verified.
-- [ ] Banks — redesigned and verified.
-- [ ] Purchase Return — redesigned and verified.
-- [ ] Salesman — redesigned and verified.
-- [ ] Retail administration — redesigned and verified.
+- [x] Retail dashboard — redesigned and verified.
+- [x] Products — redesigned and verified.
+- [x] Customers — redesigned and verified.
+- [x] Vendors — redesigned and verified.
+- [x] Stock — redesigned and verified.
+- [x] Expenses — redesigned and verified.
+- [x] Duplicate Bill — redesigned and verified.
+- [x] Invoice — redesigned and verified.
+- [x] Sales View — redesigned and verified.
+- [x] Itemwise Refund — redesigned and verified.
+- [x] Banks — redesigned and verified.
+- [x] Purchase Return — redesigned and verified.
+- [x] Salesman — redesigned and verified.
+- [x] Retail administration — redesigned and verified.
 
 ### F5 checklist
 
@@ -339,14 +339,14 @@ prompt explicitly says otherwise. The audit baseline must not be mistaken for st
 
 ## Handoff
 
-- **Current stage:** F2 DONE; F3 HR workspace is NOT STARTED.
-- **Last completed task:** F2 platform console; evidence in `docs/reports/STAGE_2_REPORT.md` and implementation commit `78bbff1`.
+- **Current stage:** F4 DONE; F3 HR workspace is NOT STARTED.
+- **Last completed task:** F4 retail workspace; evidence in `docs/reports/STAGE_4_REPORT.md` and implementation commit `68d06a7`.
 - **Next task:** begin F3. Implement only the 11 `/w/hr` workspace pages, run the per-page gate, write `docs/reports/STAGE_3_REPORT.md`, update this tracker, paste the key files, then stop and wait for approval.
-- **Open blockers:** none formally. Resolve the items in Known documentation issues only if asked; the audit findings in `FRONTEND_AUDIT.md` §13 are the F3–F7 work queue.
-- **Decisions made:** Motion 12.23.24 is the single animation library, imported from `motion/react`; one typed data provider at `src/data/provider.ts`; no second UI framework or animation library; server code, migrations and API contracts are out of scope for frontend stages; real API wiring is backend Phase 12 after F7 unless a stage says otherwise. F2 uses the UI label `Scale` for the backend `Enterprise` plan and keeps mock mutations in memory only.
+- **Open blockers:** none formally. Resolve the items in Known documentation issues only if asked; the audit findings in `FRONTEND_AUDIT.md` §13 are the F3, F5–F7 work queue.
+- **Decisions made:** Motion 12.23.24 is the single animation library, imported from `motion/react`; one typed data provider at `src/data/provider.ts`; no second UI framework or animation library; server code, migrations and API contracts are out of scope for frontend stages; real API wiring is backend Phase 12 after F7 unless a stage says otherwise. F2 uses the UI label `Scale` for the backend `Enterprise` plan and keeps mock mutations in memory only. F4 renders real retail pages under Platform Support override; Inspect mode remains read-only.
 - **Install:** `npm install`.
 - **Run:** `npm run dev:full` for frontend plus API, or `npm run dev` for the Vite dev server.
-- **Test:** `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:motion`, `npm run test:f2` and `npm run test:f2:screenshots`. The motion suite requires a production preview built with `VITE_MOTION_GALLERY=true`; the F2 browser suite reads platform credentials from `F2_PLATFORM_EMAIL`, `F2_PLATFORM_PASSWORD` and `F2_PLATFORM_MFA_SECRET`, which must never be committed.
+- **Test:** `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:motion`, `npm run test:f2`, `npm run test:f2:screenshots`, `npm run test:f4` and `npm run test:f4:screenshots`. The motion suite requires a production preview built with `VITE_MOTION_GALLERY=true`; the F2/F4 browser suites read platform credentials from `F2_PLATFORM_EMAIL`, `F2_PLATFORM_PASSWORD` and `F2_PLATFORM_MFA_SECRET`, which must never be committed.
 - **Build:** `npm run build:all` or `npm run build` for the Vite bundle.
 - **Environment notes:** use `http://localhost:3000`; `127.0.0.1` is rejected by the configured API origin. Copy `.env.example` to `.env`, generate real secrets locally, then run `npm run db:up`, `npm run db:provision:setup` and `npm run db:setup`. After a Docker volume reset, rerun the provisioner setup before seeding. The audit observed Node v24.12.0 while README and local setup say 20+; record shows this conflict rather than resolving it here. Role simulation is gated by `VITE_DEV_ROLE_SWITCH=true` and lives in the user menu.
 - **Last update:** 2026-11-21.
