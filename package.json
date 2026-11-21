@@ -30,6 +30,8 @@
     "test:motion": "node --test tests/motion.spec.mjs",
     "test:f2": "node --test tests/f2-platform.spec.mjs",
     "test:f2:screenshots": "node tests/f2-screenshots.mjs",
+    "test:f4": "node --test tests/f4-retail.spec.mjs",
+    "test:f4:screenshots": "node tests/f4-screenshots.mjs",
     "security:audit": "npm audit --omit=dev",
     "security:scan": "node scripts/secret-scan.mjs",
     "security:gates": "npm run security:audit && npm run security:scan"

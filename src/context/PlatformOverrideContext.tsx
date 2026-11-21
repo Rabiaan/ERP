@@ -26,7 +26,7 @@ interface OverrideContextValue {
 const STORAGE_KEY = 'lilac-platform-override';
 const OverrideContext = createContext<OverrideContextValue | undefined>(undefined);
 
-function readStored(): OverrideState | null {
+export function getActiveOverride(): OverrideState | null {
   if (typeof window === 'undefined') return null;
   try {
     const raw = window.sessionStorage.getItem(STORAGE_KEY);
@@ -37,7 +37,7 @@ function readStored(): OverrideState | null {
 }
 
 export function PlatformOverrideProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<OverrideState | null>(readStored);
+  const [state, setState] = useState<OverrideState | null>(getActiveOverride);
 
   const persist = useCallback((next: OverrideState | null) => {
     setState(next);

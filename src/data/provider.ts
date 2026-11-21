@@ -18,6 +18,9 @@ import {
 } from './platformModel';
 
 export * from './platformModel';
+export * from './retailModel';
+
+import { retailProvider } from './retailModel';
 
 export interface ProviderEnvelope<T> {
   data: T;
@@ -497,3 +500,17 @@ export async function startAccessSession(input: {
 export async function endAccessSession(sessionId: string): Promise<void> {
   await platformProvider.endAccessSession(sessionId);
 }
+
+export async function getRetailModel() {
+  return (await retailProvider.getModel()).data;
+}
+
+export async function queryRetailResource(resource: Parameters<typeof retailProvider.query>[0], query: Parameters<typeof retailProvider.query>[1] = {}) {
+  return retailProvider.query(resource, query);
+}
+
+export async function exportRetailCsv(resource: Parameters<typeof retailProvider.export>[0], query: Parameters<typeof retailProvider.export>[1] = {}) {
+  return retailProvider.export(resource, query);
+}
+
+export { retailProvider };

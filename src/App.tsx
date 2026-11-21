@@ -12,6 +12,8 @@ import { ThemeProvider } from './context/ThemeContext';
 import { MotionProvider } from './motion';
 import { AppShell } from './components/shell/AppShell';
 import { PermissionGate, StatePanel } from './components/common/Ui';
+import { RetailProvider } from './context/RetailContext';
+import { RETAIL_RESOURCE_CONFIG } from './data/retailConfig';
 import { platformNav, workspaceNav, HR_LEGACY_ROUTES } from './lib/nav';
 import type { ModuleKey } from './api/types';
 
@@ -34,7 +36,6 @@ import {
 } from './pages/platform/PlatformPages';
 import { WorkspaceAdminPage } from './pages/workspace/AdminPages';
 import {
-  DuplicateBillPage,
   HrPrototypeRoute,
   ResourcePage,
   WorkspaceDashboardPage,
@@ -42,6 +43,14 @@ import {
 } from './pages/workspace/WorkspacePages';
 import { EmployeeDetailPage } from './pages/EmployeeDetailPage';
 import { OverrideWorkspacePreview } from './pages/workspace/OverrideWorkspacePreview';
+import {
+  RetailAdminPage,
+  RetailDashboardPage,
+  RetailDuplicateBillPage,
+  RetailInvoiceBuilderPage,
+  RetailRefundPage,
+  RetailResourcePage,
+} from './pages/retail/RetailPages';
 
 const MODULE_KEYS: ModuleKey[] = ['hr', 'retail', 'school', 'accounts'];
 const MotionGallery = React.lazy(() => import('./pages/dev/MotionGallery'));
@@ -182,11 +191,56 @@ function ResourceRoute({ module }: { module: ModuleKey }) {
   );
 }
 
+function RetailAdminRoute() {
+  const { adminSection = 'users' } = useParams();
+  return <RetailAdminPage section={adminSection} />;
+}
+
+function RetailResourceRoute() {
+  const { resource = '' } = useParams();
+  if (!(resource in RETAIL_RESOURCE_CONFIG)) return <WorkspaceFallbackPage />;
+  return <RetailResourcePage resource={resource as keyof typeof RETAIL_RESOURCE_CONFIG} />;
+}
+
+function RetailRoutes() {
+  return (
+    <Routes>
+      <Route index element={<Navigate to="dashboard" replace />} />
+      <Route
+        path="dashboard"
+        element={
+          <PermissionGate permission="retail.dashboard.view">
+            <RetailDashboardPage />
+          </PermissionGate>
+        }
+      />
+      <Route path="administration" element={<Navigate to="administration/users" replace />} />
+      <Route path="administration/:adminSection" element={<RetailAdminRoute />} />
+      <Route path="duplicate-bill" element={<RetailDuplicateBillPage />} />
+      <Route path="invoice" element={<RetailInvoiceBuilderPage />} />
+      <Route path="refunds" element={<RetailRefundPage />} />
+      <Route path=":resource" element={<RetailResourceRoute />} />
+      <Route path="*" element={<WorkspaceFallbackPage />} />
+    </Routes>
+  );
+}
+
 function WorkspaceRoute() {
   const { module = '' } = useParams();
   if (!MODULE_KEYS.includes(module as ModuleKey)) return <Navigate to="/" replace />;
   const key = module as ModuleKey;
   const override = usePlatformOverride();
+
+  if (key === 'retail') {
+    const retailShell = (
+      <RetailProvider>
+        <AppShell kind="workspace" sections={workspaceNav(key)}>
+          <RetailRoutes />
+        </AppShell>
+      </RetailProvider>
+    );
+    return override.state ? retailShell : <RequireAuth scope="workspace">{retailShell}</RequireAuth>;
+  }
 
   if (override.state) {
     return (
@@ -211,12 +265,7 @@ function WorkspaceRoute() {
           />
           <Route path="administration" element={<Navigate to="administration/users" replace />} />
           <Route path="administration/:adminSection" element={<AdminRoute module={key} />} />
-          <Route
-            path="duplicate-bill"
-            element={
-              key === 'retail' ? <DuplicateBillPage /> : <WorkspaceFallbackPage />
-            }
-          />
+          <Route path="duplicate-bill" element={<WorkspaceFallbackPage />} />
           {key === 'hr' ? <Route path="settings" element={<HrPrototypeRoute screen="settings" />} /> : null}
           {HR_LEGACY_ROUTES.filter((screen) => screen !== 'settings').map((screen) => (
             <Route

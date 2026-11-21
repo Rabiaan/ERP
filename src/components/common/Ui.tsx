@@ -242,7 +242,7 @@ export function toneForStatus(status: unknown): 'neutral' | 'success' | 'warning
 
 export interface GridColumn<T> {
   key: string;
-  header: string;
+  header: ReactNode;
   render?: (row: T) => ReactNode;
   className?: string;
 }
@@ -252,6 +252,8 @@ export function DataGrid<T>({
   rows,
   keyFor,
   onRowClick,
+  sort,
+  onSort,
   emptyTitle = 'Nothing here yet',
   emptyMessage = 'New records will appear here once they are added.',
 }: {
@@ -259,6 +261,8 @@ export function DataGrid<T>({
   rows: T[];
   keyFor?: (row: T, index: number) => string;
   onRowClick?: (row: T, index: number, event: MouseEvent<HTMLTableRowElement>) => void;
+  sort?: { key: string; dir: 'asc' | 'desc' };
+  onSort?: (key: string) => void;
   emptyTitle?: string;
   emptyMessage?: string;
 }) {
@@ -272,9 +276,23 @@ export function DataGrid<T>({
               <th
                 key={column.key}
                 scope="col"
-                className="whitespace-nowrap px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-copy-faint"
+                className="whitespace-nowrap px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.1em] text-copy-faint"
               >
-                {column.header}
+                {onSort && column.key !== 'actions' && column.key !== 'select' ? (
+                  <button
+                    type="button"
+                    onClick={() => onSort(column.key)}
+                    className="inline-flex items-center gap-1 rounded px-1 py-0.5 transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+                    aria-label={`Sort by ${typeof column.header === 'string' ? column.header : column.key}`}
+                  >
+                    {column.header}
+                    <span aria-hidden className="text-[9px]">
+                      {sort?.key === column.key ? (sort.dir === 'asc' ? '▲' : '▼') : '↕'}
+                    </span>
+                  </button>
+                ) : (
+                  column.header
+                )}
               </th>
             ))}
           </tr>

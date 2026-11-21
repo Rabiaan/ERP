@@ -16,6 +16,7 @@ import {
   setCsrfToken,
 } from '../api/client';
 import type { ModuleKey, PlatformMe, Realm, SessionData, SessionUser, WorkspaceMe } from '../api/types';
+import { getActiveOverride } from './PlatformOverrideContext';
 
 export type AuthStatus =
   | 'booting'
@@ -385,11 +386,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   }, [platform?.permissions, realm, workspace]);
 
   const can = useCallback(
-    (permission: string) => matchesPermission(permissions, permission),
+    (permission: string) =>
+      getActiveOverride()?.mode === 'support' || matchesPermission(permissions, permission),
     [permissions],
   );
   const canAny = useCallback(
-    (items: string[]) => items.some((item) => matchesPermission(permissions, item)),
+    (items: string[]) =>
+      getActiveOverride()?.mode === 'support' ||
+      items.some((item) => matchesPermission(permissions, item)),
     [permissions],
   );
 
