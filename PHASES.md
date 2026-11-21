@@ -212,7 +212,7 @@ Migration `0008` carries custom initial grants through asynchronous provisioning
 ## Current position
 
 Backend Phases 0–13 are complete and pushed on `main` at `7407cf8`. The frontend redesign track below
-starts from the baseline captured in `FRONTEND_AUDIT.md`; F0 is DONE and F1–F7 are NOT STARTED.
+starts from the baseline captured in `FRONTEND_AUDIT.md`; F0 and F1 are DONE and F2–F7 are NOT STARTED.
 
 ---
 
@@ -225,7 +225,7 @@ The audit did not execute F1–F7, so their score is 0% even where it confirms a
 | Stage | Scope | Gate (acceptance) | Status | Percent (from the audit, with how it was computed) | Evidence (commit hash and report path) | Last updated |
 | --- | --- | --- | --- | --- | --- | --- |
 | F0 | Audit | `FRONTEND_AUDIT.md` exists and covers stack, routes, shell, data, forms, tables, charts, overlays, accessibility, responsive, motion and QA | DONE | 100% (1 of 1 gate item; audit report exists at `FRONTEND_AUDIT.md`) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
-| F1 | Shell, sidebar and motion foundation | Redesigned shell, sidebar and reusable motion foundation pass the stage checklist and have a stage report | NOT STARTED | 0% (0 of 3 items evidenced; audit §3 and §11 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
+| F1 | Shell, sidebar and motion foundation | Redesigned shell, sidebar and reusable motion foundation pass the stage checklist and have a stage report | DONE | 100% (3 of 3 checklist items evidenced in `docs/reports/STAGE_1_REPORT.md`) | `0a98d4b`; `docs/reports/STAGE_1_REPORT.md` | 2026-11-21 |
 | F2 | Platform console | All 10 platform console screens pass the stage checklist and have a stage report | NOT STARTED | 0% (0 of 10 items evidenced; audit §2 route map and §13 gaps only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
 | F3 | HR workspace | All 11 HR pages pass all 5 sub-checks and have a stage report | NOT STARTED | 0% (0 of 55 sub-checks evidenced; audit §2, §4, §9 and §13 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
 | F4 | Retail workspace | All 14 Retail screens and flows pass the stage checklist and have a stage report | NOT STARTED | 0% (0 of 14 items evidenced; audit §2, §9 and §13 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
@@ -242,9 +242,9 @@ prompt explicitly says otherwise. The audit baseline must not be mistaken for st
 
 ### F1 checklist
 
-- [ ] Shell — redesigned shell foundation and stage evidence.
-- [ ] Sidebar — redesigned sidebar foundation and stage evidence.
-- [ ] Motion foundation — one Motion library, tokens, origin-aware primitives and reduced-motion handling.
+- [x] Shell — redesigned shell foundation and stage evidence.
+- [x] Sidebar — redesigned sidebar foundation and stage evidence.
+- [x] Motion foundation — one Motion library, tokens, origin-aware primitives and reduced-motion handling.
 
 ### F2 checklist
 
@@ -339,16 +339,16 @@ prompt explicitly says otherwise. The audit baseline must not be mistaken for st
 
 ## Handoff
 
-- **Current stage:** F0 DONE; F1 Shell, sidebar and motion foundation is NOT STARTED.
-- **Last completed task:** frontend baseline audit; findings recorded in `FRONTEND_AUDIT.md`.
-- **Next task:** begin F1. Implement only the shell, sidebar and motion foundation, run the stage gate, write `docs/reports/STAGE_F1_REPORT.md`, update this tracker, then stop and wait for approval.
-- **Open blockers:** none formally. Resolve the items in Known documentation issues only if asked; the audit findings in `FRONTEND_AUDIT.md` §13 are the F1–F7 work queue.
+- **Current stage:** F1 DONE; F2 Platform console is NOT STARTED.
+- **Last completed task:** F1 shell, sidebar and motion foundation; evidence in `docs/reports/STAGE_1_REPORT.md` and implementation commit `0a98d4b`.
+- **Next task:** begin F2. Implement only the platform console, run the stage gate, write `docs/reports/STAGE_2_REPORT.md`, update this tracker, then stop and wait for approval.
+- **Open blockers:** none formally. Resolve the items in Known documentation issues only if asked; the audit findings in `FRONTEND_AUDIT.md` §13 are the F2–F7 work queue.
 - **Decisions made:** Motion 12.23.24 is the single animation library, imported from `motion/react`; one typed data provider at `src/data/provider.ts`; no second UI framework or animation library; server code, migrations and API contracts are out of scope for frontend stages; real API wiring is backend Phase 12 after F7 unless a stage says otherwise.
 - **Install:** `npm install`.
 - **Run:** `npm run dev:full` for frontend plus API, or `npm run dev` for the Vite dev server.
-- **Test:** `npm run lint`, `npm run typecheck`, `npm test`.
+- **Test:** `npm run lint`, `npm run typecheck`, `npm test`, and `npm run test:motion` (the motion suite requires a production preview built with `VITE_MOTION_GALLERY=true`).
 - **Build:** `npm run build:all` or `npm run build` for the Vite bundle.
-- **Environment notes:** use `http://localhost:3000`; `127.0.0.1` is rejected by the configured API origin. Copy `.env.example` to `.env`, generate real secrets locally, then run `npm run db:up`, `npm run db:provision:setup` and `npm run db:setup`. After a Docker volume reset, rerun the provisioner setup before seeding. The audit observed Node v24.12.0 while README and local setup say 20+; record shows this conflict rather than resolving it here. Role simulation must be gated by `VITE_DEV_ROLE_SWITCH=true` and live in the user menu.
+- **Environment notes:** use `http://localhost:3000`; `127.0.0.1` is rejected by the configured API origin. Copy `.env.example` to `.env`, generate real secrets locally, then run `npm run db:up`, `npm run db:provision:setup` and `npm run db:setup`. After a Docker volume reset, rerun the provisioner setup before seeding. The audit observed Node v24.12.0 while README and local setup say 20+; record shows this conflict rather than resolving it here. Role simulation is gated by `VITE_DEV_ROLE_SWITCH=true` and lives in the user menu.
 - **Last update:** 2026-11-21.
 
 ## Update protocol
@@ -373,11 +373,11 @@ These are recorded for follow-up and were not fixed by this documentation pass.
 | Password-reset email delivery is not implemented | `docs/BUILD_PLAN.md` Phase 11 known limitation; `FRONTEND_AUDIT.md` route map includes forgot-password page | Recorded |
 | Deployment checklist file does not exist yet | Input issue list; `DEPLOYMENT.md` absent | Recorded |
 | Audit says the frontend is a React and Vite prototype on mock data while Phase 12/13 records real API wiring | `FRONTEND_AUDIT.md` intro, §4 and §14 versus `PHASES.md` Phase 12 and 13 | Recorded |
-| Audit says no design tokens file exists and components use hardcoded hex while design docs claim tokens | `FRONTEND_AUDIT.md` §1 and §13 versus `README.md` Design section | Recorded |
-| Audit says the role simulator is embedded in `Sidebar.tsx` while AI context requires it to be gated by `VITE_DEV_ROLE_SWITCH` in the user menu | `FRONTEND_AUDIT.md` §3 and §13 versus `docs/AI_CONTEXT.md` | Recorded |
-| Audit finds no `prefers-reduced-motion` handling while design and AI context require reduced motion | `FRONTEND_AUDIT.md` §9, §11 and §13 versus `docs/AI_CONTEXT.md` | Recorded |
+| Audit says no design tokens file exists and components use hardcoded hex while design docs claim tokens | `FRONTEND_AUDIT.md` §1 and §13 versus `docs/DESIGN_SYSTEM.md` | Resolved in F1 |
+| Audit says the role simulator is embedded in `Sidebar.tsx` while AI context requires it to be gated by `VITE_DEV_ROLE_SWITCH` in the user menu | `FRONTEND_AUDIT.md` §3 and §13 versus `src/components/shell/UserMenu.tsx` | Resolved in F1 |
+| Audit finds no `prefers-reduced-motion` handling while design and AI context require reduced motion | `FRONTEND_AUDIT.md` §9, §11 and §13 versus `src/motion/MotionProvider.tsx` | Resolved in F1 |
 | Audit says no frontend component tests while Phase 13 records 61/61 tests | `FRONTEND_AUDIT.md` §12 versus `PHASES.md` Phase 13 | Recorded |
 | Audit says no lazy-loaded routes and no dedicated 404 page while Phase 13 lists only a chunk-size warning | `FRONTEND_AUDIT.md` §2 and §13 versus `PHASES.md` Phase 13 | Recorded |
 | AI context template says backend is finished through Phase 9 while backend tracker says Phases 0–13 complete | `docs/AI_CONTEXT.md` versus `PHASES.md` backend phases | Recorded |
-| AI context references `docs/DESIGN_SYSTEM.md` as created in Stage 1, but Stage 1 is NOT STARTED and the file is absent | `docs/AI_CONTEXT.md`; this Frontend track | Recorded |
+| AI context references `docs/DESIGN_SYSTEM.md` as created in Stage 1 | `docs/AI_CONTEXT.md`; `docs/DESIGN_SYSTEM.md` | Resolved in F1 |
 | Audit says the repository was not a git repository with no commit history, while the current repo is on `main` at `7407cf8` | `FRONTEND_AUDIT.md` intro and evidence summary; current `git log` | Recorded |
