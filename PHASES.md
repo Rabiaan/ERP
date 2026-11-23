@@ -229,9 +229,9 @@ The audit did not execute F1–F7, so their score is 0% even where it confirms a
 | F2 | Platform console | All 10 platform console screens pass the stage checklist and have a stage report | DONE | 100% (10 of 10 checklist items evidenced in `docs/reports/STAGE_2_REPORT.md`) | `78bbff1`; `docs/reports/STAGE_2_REPORT.md` | 2026-11-21 |
 | F3 | HR workspace | All 11 HR pages pass all 5 sub-checks and have a stage report | NOT STARTED | 0% (0 of 55 sub-checks evidenced; audit §2, §4, §9 and §13 describe baseline only) | `7407cf8`; `FRONTEND_AUDIT.md` | 2026-11-21 |
 | F4 | Retail workspace | All 14 Retail screens and flows pass the stage checklist and have a stage report | DONE | 100% (14 of 14 checklist items evidenced in `docs/reports/STAGE_4_REPORT.md`) | `68d06a7`; `docs/reports/STAGE_4_REPORT.md` | 2026-11-21 |
-| F5 | School workspace | All 14 School screens pass the stage checklist and have a stage report | DONE | 100% (14 of 14 checklist items evidenced in `docs/reports/STAGE_5_REPORT.md`) | `PENDING_FINAL_COMMIT`; `docs/reports/STAGE_5_REPORT.md` | 2026-11-24 |
-| F6 | Accounts workspace and Admin area | All 14 Accounts and Admin screens pass the stage checklist and have a stage report | DONE | 100% (14 of 14 checklist items evidenced in `docs/reports/STAGE_6_REPORT.md`) | `PENDING_FINAL_COMMIT`; `docs/reports/STAGE_6_REPORT.md` | 2026-11-24 |
-| F7 | Polish and verification | All 10 verification items pass and a final stage report exists | DONE | 100% (10 of 10 checklist items evidenced in `docs/reports/STAGE_7_REPORT.md`) | `PENDING_FINAL_COMMIT`; `docs/reports/STAGE_7_REPORT.md` | 2026-11-24 |
+| F5 | School workspace | All 14 School screens pass the stage checklist and have a stage report | DONE | 100% (14 of 14 checklist items evidenced in `docs/reports/STAGE_5_REPORT.md`) | `3b8a765`; `docs/reports/STAGE_5_REPORT.md` | 2026-11-24 |
+| F6 | Accounts workspace and Admin area | All 14 Accounts and Admin screens pass the stage checklist and have a stage report | DONE | 100% (14 of 14 checklist items evidenced in `docs/reports/STAGE_6_REPORT.md`) | `3b8a765`; `docs/reports/STAGE_6_REPORT.md` | 2026-11-24 |
+| F7 | Polish and verification | All 10 verification items pass and a final stage report exists | DONE | 100% (10 of 10 checklist items evidenced in `docs/reports/STAGE_7_REPORT.md`) | `3b8a765`; `docs/reports/STAGE_7_REPORT.md` | 2026-11-24 |
 
 Note: wiring the frontend to the real API is backend Phase 12 and happens after F7 unless a stage
 prompt explicitly says otherwise. The audit baseline must not be mistaken for stage completion.
@@ -342,7 +342,7 @@ The checklist below reflects the executed F7 scope; deviations from the original
 ## Handoff
 
 - **Current stage:** F7 DONE; F3 HR workspace is NOT STARTED.
-- **Last completed task:** F7 polish and verification; evidence in `docs/reports/STAGE_7_REPORT.md`, `docs/reports/f7-verification.json`, `docs/reports/motion-performance.json` and implementation commit `PENDING_FINAL_COMMIT`.
+- **Last completed task:** F7 polish and verification; evidence in `docs/reports/STAGE_7_REPORT.md`, `docs/reports/f7-verification.json`, `docs/reports/motion-performance.json` and implementation commit `3b8a765`.
 - **Next task:** begin F3. Implement only the 11 `/w/hr` workspace pages, run the per-page gate, write `docs/reports/STAGE_3_REPORT.md`, update this tracker, paste the key files, then stop and wait for approval.
 - **Open blockers:** none formally. Lighthouse, external form library and CI workflow deviations are documented in `docs/reports/STAGE_7_REPORT.md`; resolve them only if asked. The audit findings in `FRONTEND_AUDIT.md` §13 are the remaining F3 work queue.
 - **Decisions made:** Motion 12.23.24 is the single animation library, imported from `motion/react`; one typed data provider at `src/data/provider.ts`; no second UI framework or animation library; server code, migrations and API contracts are out of scope for frontend stages; real API wiring is backend Phase 12 after F7 unless a stage prompt explicitly says otherwise. F2 uses the UI label `Scale` for the backend `Enterprise` plan and keeps mock mutations in memory only. F4 renders real retail pages under Platform Support override; Inspect mode remains read-only. F5/F6 keep mock mutations in typed session-local providers. F7 uses the focused interaction trace for the 50ms long-task gate.

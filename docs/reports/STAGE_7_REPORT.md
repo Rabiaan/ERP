@@ -3,7 +3,7 @@
 - **Stage:** F7 — Polish and verification
 - **Status:** DONE
 - **Date:** 2026-11-24
-- **Implementation commit:** `PENDING_FINAL_COMMIT`
+- **Implementation commit:** `3b8a765`
 - **Report path:** `docs/reports/STAGE_7_REPORT.md`
 - **Scope:** frontend-only polish and verification across all completed screens. No server code, migration, API contract, or new business screen was added.
 

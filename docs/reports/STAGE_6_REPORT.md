@@ -3,7 +3,7 @@
 - **Stage:** F6 — Accounts workspace and Admin area
 - **Status:** DONE
 - **Date:** 2026-11-24
-- **Implementation commit:** `PENDING_FINAL_COMMIT`
+- **Implementation commit:** `3b8a765`
 - **Report path:** `docs/reports/STAGE_6_REPORT.md`
 - **Scope:** frontend-only accounts workspace at `/w/accounts` and the shared workspace administration area. No server code, migration, API contract, or F3/F5/F7 screen was added to this stage.
 

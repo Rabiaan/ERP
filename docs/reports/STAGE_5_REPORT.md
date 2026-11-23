@@ -3,7 +3,7 @@
 - **Stage:** F5 — School workspace
 - **Status:** DONE
 - **Date:** 2026-11-24
-- **Implementation commit:** `PENDING_FINAL_COMMIT`
+- **Implementation commit:** `3b8a765`
 - **Report path:** `docs/reports/STAGE_5_REPORT.md`
 - **Scope:** frontend-only school workspace at `/w/school`. No server code, migration, API contract, or F3/F6/F7 screen was added to this stage.
 
