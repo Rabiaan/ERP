@@ -343,7 +343,7 @@ export function RetailResourceManager({ resource }: { resource: RetailResource }
                 type="button"
                 data-testid="retail-export"
                 onClick={() => retail.model && downloadText(`retail-${resource}.csv`, retailCsv(retail.model, resource, query))}
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-xs font-medium shadow-sm hover:bg-violet-surface"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-raised px-4 text-xs font-medium shadow-sm hover:bg-violet-surface"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden /> Export
               </button>
@@ -353,7 +353,7 @@ export function RetailResourceManager({ resource }: { resource: RetailResource }
                 type="button"
                 data-testid="retail-new"
                 onClick={() => resetForm('new')}
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--color-retail)] px-4 text-xs font-medium text-white hover:bg-[var(--color-retail-strong)]"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--color-retail)] px-4 text-xs font-medium text-on-brand hover:bg-[var(--color-retail-strong)]"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden /> New
               </button>
@@ -363,7 +363,7 @@ export function RetailResourceManager({ resource }: { resource: RetailResource }
                 type="button"
                 data-testid="retail-import-open"
                 onClick={() => setImportOpen(true)}
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-xs font-medium shadow-sm hover:bg-violet-surface"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-raised px-4 text-xs font-medium shadow-sm hover:bg-violet-surface"
               >
                 <Upload className="h-3.5 w-3.5" aria-hidden /> Import CSV
               </button>
@@ -378,7 +378,7 @@ export function RetailResourceManager({ resource }: { resource: RetailResource }
           type="button"
           onClick={() => setColumnPickerOpen((open) => !open)}
           aria-expanded={columnPickerOpen}
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-xs font-medium shadow-sm hover:bg-violet-surface"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-raised px-4 text-xs font-medium shadow-sm hover:bg-violet-surface"
         >
           <Columns3 className="h-3.5 w-3.5" aria-hidden /> Columns
         </button>
@@ -446,7 +446,7 @@ export function RetailResourceManager({ resource }: { resource: RetailResource }
           onChange={(event) => setFilterName(event.target.value)}
           className="h-9 w-52 rounded-full border border-line bg-surface px-3 text-xs outline-none focus:border-[var(--color-retail)]"
         />
-        <button type="button" onClick={() => void saveFilter()} className="inline-flex h-9 items-center gap-1 rounded-full bg-white px-3 text-xs shadow-sm hover:bg-violet-surface">
+        <button type="button" onClick={() => void saveFilter()} className="inline-flex h-9 items-center gap-1 rounded-full bg-raised px-3 text-xs shadow-sm hover:bg-violet-surface">
           <Save className="h-3.5 w-3.5" aria-hidden /> Save filter
         </button>
         <span className="text-[11px] text-copy-faint"><CountUp value={total} /> records</span>
@@ -537,7 +537,7 @@ export function RetailResourceManager({ resource }: { resource: RetailResource }
           {formErrors.length ? <ul role="alert" className="space-y-1 text-xs text-critical-strong">{formErrors.map((error) => <li key={error}>{error}</li>)}</ul> : null}
           <div className="flex justify-end gap-2 pt-2">
             <button type="button" onClick={() => setEditor(null)} className="h-10 rounded-full px-4 text-xs font-medium text-copy-muted hover:bg-muted-surface">Cancel</button>
-            <button type="submit" data-testid="retail-form-save" disabled={busy} className="h-10 rounded-full bg-[var(--color-retail)] px-5 text-xs font-medium text-white disabled:opacity-50">Save</button>
+            <button type="submit" data-testid="retail-form-save" disabled={busy} className="h-10 rounded-full bg-[var(--color-retail)] px-5 text-xs font-medium text-on-brand disabled:opacity-50">Save</button>
           </div>
         </form>
       </SideDrawer>
@@ -553,7 +553,7 @@ export function RetailResourceManager({ resource }: { resource: RetailResource }
           <Field label="CSV data" htmlFor="retail-import-csv">
             <textarea id="retail-import-csv" rows={10} className={`${inputClass} h-auto py-3 font-mono text-[11px]`} value={importText} onChange={(event) => setImportText(event.target.value)} placeholder={`name,sku,salePrice\nExample item,RTL-999,450`} />
           </Field>
-          <button type="button" data-testid="retail-import-validate" onClick={previewImport} className="h-10 rounded-full bg-[var(--color-retail)] px-5 text-xs font-medium text-white">Validate import</button>
+          <button type="button" data-testid="retail-import-validate" onClick={previewImport} className="h-10 rounded-full bg-[var(--color-retail)] px-5 text-xs font-medium text-on-brand">Validate import</button>
           {importPreview ? (
             <div>
               {importPreview.errors.length ? (
@@ -599,7 +599,7 @@ export function RetailResourceManager({ resource }: { resource: RetailResource }
               />
             </Field>
           ))}
-          <button type="submit" disabled={busy} className="h-10 rounded-full bg-[var(--color-retail)] px-5 text-xs font-medium text-white disabled:opacity-50">Receive stock</button>
+          <button type="submit" disabled={busy} className="h-10 rounded-full bg-[var(--color-retail)] px-5 text-xs font-medium text-on-brand disabled:opacity-50">Receive stock</button>
         </form>
       </SideDrawer>
     </>

@@ -11,11 +11,12 @@ import { PlatformOverrideProvider, usePlatformOverride } from './context/Platfor
 import { ThemeProvider } from './context/ThemeContext';
 import { MotionProvider } from './motion';
 import { AppShell } from './components/shell/AppShell';
-import { PermissionGate, StatePanel } from './components/common/Ui';
+import { NotFoundPage, PermissionGate, StatePanel } from './components/common/Ui';
 import { RetailProvider } from './context/RetailContext';
 import { RETAIL_RESOURCE_CONFIG } from './data/retailConfig';
 import { platformNav, workspaceNav, HR_LEGACY_ROUTES } from './lib/nav';
 import type { ModuleKey } from './api/types';
+import type { SchoolResourceKey } from './data/provider';
 
 import { AcceptInvitePage, ForgotPasswordPage, LoginPage } from './pages/auth/AuthPages';
 import {
@@ -34,7 +35,7 @@ import {
   PlansPage,
   ProvisioningPage,
 } from './pages/platform/PlatformPages';
-import { WorkspaceAdminPage } from './pages/workspace/AdminPages';
+import { WorkspaceAdminPage, WorkspaceAdminForbiddenPage } from './pages/admin/WorkspaceAdminPages';
 import {
   HrPrototypeRoute,
   ResourcePage,
@@ -51,6 +52,24 @@ import {
   RetailRefundPage,
   RetailResourcePage,
 } from './pages/retail/RetailPages';
+import {
+  SchoolAdmissionsPage,
+  SchoolAttendancePage,
+  SchoolDashboardPage,
+  SchoolFeeGenerationPage,
+  SchoolResourcePage,
+  SchoolStudentProfilePage,
+  SchoolTimetablePage,
+} from './pages/school/SchoolPages';
+import {
+  AccountsDashboardPage,
+  AccountsResourcePage,
+  BankReconciliationPage,
+  ChartOfAccountsPage,
+  FiscalClosePage,
+  GeneralLedgerPage,
+  JournalsPage,
+} from './pages/accounts/AccountsPages';
 
 const MODULE_KEYS: ModuleKey[] = ['hr', 'retail', 'school', 'accounts'];
 const MotionGallery = React.lazy(() => import('./pages/dev/MotionGallery'));
@@ -225,6 +244,52 @@ function RetailRoutes() {
   );
 }
 
+function SchoolResourceRoute() {
+  const { resource = '' } = useParams();
+  return <SchoolResourcePage resource={resource as SchoolResourceKey} />;
+}
+
+function AccountsResourceRoute() {
+  const { resource = '' } = useParams();
+  return <AccountsResourcePage resource={resource} />;
+}
+
+function SchoolRoutes() {
+  return (
+    <Routes>
+      <Route index element={<Navigate to="dashboard" replace />} />
+      <Route path="dashboard" element={<SchoolDashboardPage />} />
+      <Route path="administration" element={<Navigate to="administration/users" replace />} />
+      <Route path="administration/:adminSection" element={<AdminRoute module="school" />} />
+      <Route path="fee-generation" element={<SchoolFeeGenerationPage />} />
+      <Route path="admissions" element={<SchoolAdmissionsPage />} />
+      <Route path="attendance" element={<SchoolAttendancePage />} />
+      <Route path="timetable" element={<SchoolTimetablePage />} />
+      <Route path="students/:studentId" element={<SchoolStudentProfilePage />} />
+      <Route path=":resource" element={<SchoolResourceRoute />} />
+      <Route path="*" element={<WorkspaceFallbackPage />} />
+    </Routes>
+  );
+}
+
+function AccountsRoutes() {
+  return (
+    <Routes>
+      <Route index element={<Navigate to="dashboard" replace />} />
+      <Route path="dashboard" element={<AccountsDashboardPage />} />
+      <Route path="administration" element={<Navigate to="administration/users" replace />} />
+      <Route path="administration/:adminSection" element={<AdminRoute module="accounts" />} />
+      <Route path="chart-of-accounts" element={<ChartOfAccountsPage />} />
+      <Route path="journals" element={<JournalsPage />} />
+      <Route path="ledgers" element={<GeneralLedgerPage />} />
+      <Route path="fiscal-periods" element={<FiscalClosePage />} />
+      <Route path="bank-accounts" element={<BankReconciliationPage />} />
+      <Route path=":resource" element={<AccountsResourceRoute />} />
+      <Route path="*" element={<WorkspaceFallbackPage />} />
+    </Routes>
+  );
+}
+
 function WorkspaceRoute() {
   const { module = '' } = useParams();
   if (!MODULE_KEYS.includes(module as ModuleKey)) return <Navigate to="/" replace />;
@@ -240,6 +305,15 @@ function WorkspaceRoute() {
       </RetailProvider>
     );
     return override.state ? retailShell : <RequireAuth scope="workspace">{retailShell}</RequireAuth>;
+  }
+
+  if (key === 'school' || key === 'accounts') {
+    const shell = (
+      <AppShell kind="workspace" sections={workspaceNav(key)}>
+        {key === 'school' ? <SchoolRoutes /> : <AccountsRoutes />}
+      </AppShell>
+    );
+    return override.state ? shell : <RequireAuth scope="workspace">{shell}</RequireAuth>;
   }
 
   if (override.state) {
@@ -285,6 +359,11 @@ function WorkspaceRoute() {
 
 function AdminRoute({ module }: { module: ModuleKey }) {
   const { adminSection = 'users' } = useParams();
+  const auth = useAuth();
+  if (module === 'retail') return <RetailAdminPage section={adminSection} />;
+  if (!auth.canAny(['admin.users.view', 'admin.*', '*'])) {
+    return <WorkspaceAdminForbiddenPage permission="admin.users.view" />;
+  }
   return <WorkspaceAdminPage module={module} section={adminSection} />;
 }
 
@@ -329,7 +408,7 @@ export default function App() {
                     }
                   />
                 ) : null}
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
               </PlatformOverrideProvider>
             </MotionProvider>

@@ -288,7 +288,7 @@ export function PlatformOverviewPage() {
         eyebrow="Platform console"
         title="Good morning, Super Admin"
         subtitle="A calm view of clients, modules, provisioning and platform health."
-        actions={<a href="/platform/clients/new" data-testid="overview-add-client" className="inline-flex h-10 items-center rounded-full bg-white px-4 text-xs font-medium shadow-elevated hover:bg-violet-surface">Add client</a>}
+        actions={<a href="/platform/clients/new" data-testid="overview-add-client" className="inline-flex h-10 items-center rounded-full bg-raised px-4 text-xs font-medium shadow-elevated hover:bg-violet-surface">Add client</a>}
       />
       <AsyncView state={state}>
         {(model) => (
@@ -392,7 +392,7 @@ export function ClientsPage() {
         eyebrow="Clients"
         title="Client accounts"
         subtitle="Every client owns isolated module databases. Select a row for details."
-        actions={<a href="/platform/clients/new" data-testid="new-client" className="inline-flex h-10 items-center rounded-full bg-white px-4 text-xs font-medium shadow-elevated hover:bg-violet-surface">New client</a>}
+        actions={<a href="/platform/clients/new" data-testid="new-client" className="inline-flex h-10 items-center rounded-full bg-raised px-4 text-xs font-medium shadow-elevated hover:bg-violet-surface">New client</a>}
       />
       <Toolbar>
         <SearchInput value={search} onChange={setSearch} placeholder="Search clients" />
@@ -551,7 +551,7 @@ export function ClientDetailPage() {
                       type="button"
                       data-testid="inspect-client"
                       onClick={() => setAccess({ moduleKey: defaultModule, mode: 'inspect' })}
-                      className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-5 text-xs font-medium shadow-elevated"
+                      className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-raised px-5 text-xs font-medium shadow-elevated"
                     >
                       <Eye className="h-3.5 w-3.5 text-inform" aria-hidden /> Inspect
                     </button>
@@ -576,7 +576,7 @@ export function ClientDetailPage() {
                     data-testid={`client-tab-${item}`}
                     aria-selected={tab === item}
                     onClick={() => setTab(item)}
-                    className={`h-9 rounded-full px-4 text-xs font-medium capitalize ${tab === item ? 'bg-ink text-canvas' : 'bg-white text-copy-muted shadow-elevated hover:bg-violet-surface'}`}
+                    className={`h-9 rounded-full px-4 text-xs font-medium capitalize ${tab === item ? 'bg-ink text-canvas' : 'bg-raised text-copy-muted shadow-elevated hover:bg-violet-surface'}`}
                   >
                     {item}
                   </button>
@@ -991,7 +991,7 @@ export function PlatformAuditPage() {
         title="Audit trail"
         subtitle="Append-only record of every privileged action with before and after values."
         actions={
-          <button type="button" onClick={() => platformProvider.downloadAuditCsv()} className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-xs font-medium shadow-elevated hover:bg-violet-surface">
+          <button type="button" onClick={() => platformProvider.downloadAuditCsv()} className="inline-flex h-10 items-center gap-2 rounded-full bg-raised px-4 text-xs font-medium shadow-elevated hover:bg-violet-surface">
             <Download className="h-3.5 w-3.5" aria-hidden /> Export CSV
           </button>
         }
@@ -1108,7 +1108,7 @@ export function PlatformHealthPage() {
               ))}
             </div>
             <div className="grid gap-4 lg:grid-cols-2">
-              <Card>
+              <Card className="min-w-0">
                 <h2 className="mb-4 font-display text-base font-medium">Database sizes</h2>
                 <DataGrid
                   rows={model.health.databaseSizesMb.map((item, index) => ({ id: String(index), ...item }))}
@@ -1118,7 +1118,7 @@ export function PlatformHealthPage() {
                   ]}
                 />
               </Card>
-              <Card>
+              <Card className="min-w-0">
                 <h2 className="mb-4 font-display text-base font-medium">Operations</h2>
                 <dl className="space-y-3 text-xs">
                   <div className="flex justify-between"><dt className="text-copy-muted">Queue depth</dt><dd className="font-medium tabular-nums">{model.health.queueDepth}</dd></div>

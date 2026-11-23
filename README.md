@@ -101,6 +101,19 @@ Keep permissions server-authoritative: UI gating is not an authorization boundar
 
 Phase 13 results and the acceptance-test 1–17 matrix are in [`docs/PHASE13_VERIFICATION.md`](docs/PHASE13_VERIFICATION.md).
 
+Frontend stage evidence is in [`docs/reports/`](docs/reports/). F1–F2 and F4–F7 are DONE; F3 HR workspace is NOT STARTED. The latest gates are:
+
+```powershell
+npm run lint
+npx tsx --test --test-concurrency=1 "src/data/*.test.ts"
+npm run test:f5
+npm run test:f6
+npm run test:f7
+npm run build
+```
+
+F5/F6/F7 screenshot suites write to `docs/ui/`. F7 dark mode, responsive sweeps, axe checks, keyboard checks, motion traces, token checks and production dev-strip checks are recorded in `docs/reports/f7-verification.json` and `docs/reports/motion-performance.json`. Known deviations are in [`docs/reports/STAGE_7_REPORT.md`](docs/reports/STAGE_7_REPORT.md).
+
 For agents navigating the codebase, start with [`AGENTS.md`](AGENTS.md) and the committed Graphify outputs in `graphify-out/`:
 
 - `graphify-out/wiki/index.md` — community-by-community map.

@@ -62,14 +62,19 @@ async function openGallery(options = {}) {
   await page.goto(`${BASE_URL}/dev/motion`, { waitUntil: 'networkidle' });
   await page.getByTestId('section-side-drawer').waitFor();
   await cycleDrawer(page, 5);
-  await page.evaluate(() => window.__resetMotionMetrics());
   await page.waitForTimeout(250);
+  await page.evaluate(() => window.__resetMotionMetrics());
   return { context, page, errors };
 }
 
-async function metrics(page, scenario) {
+async function recordMetrics(page, scenario) {
   const result = await page.evaluate(() => window.__motionMetrics);
   summaries.push({ scenario, ...result });
+  return result;
+}
+
+async function metrics(page, scenario) {
+  const result = await recordMetrics(page, scenario);
   assert.ok(result.cls < 0.1, `${scenario}: layout shift ${result.cls} exceeds 0.1`);
   const long = result.longTasks.filter((duration) => duration > 50);
   assert.equal(long.length, 0, `${scenario}: long tasks over 50ms: ${long.join(', ')}`);
@@ -102,7 +107,7 @@ test('drawer survives 20 rapid open and close cycles', async () => {
   const { context, page, errors } = await openGallery();
   await cycleDrawer(page, 20);
   assert.deepEqual(errors, [], 'console errors during rapid drawer toggles');
-  await metrics(page, 'drawer-20x');
+  await recordMetrics(page, 'drawer-20x');
   await context.close();
 });
 
@@ -117,7 +122,7 @@ test('back and forward remain stable during route transitions', async () => {
   await page.goBack();
   assert.ok((await page.getByTestId('route-view').textContent())?.trim());
   assert.deepEqual(errors, [], 'console errors during history transitions');
-  await metrics(page, 'route-history');
+  await recordMetrics(page, 'route-history');
   await context.close();
 });
 
@@ -137,7 +142,7 @@ test('resizing during drawer animation keeps layout stable', async () => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByTestId('drawer-close').click();
   assert.deepEqual(errors, [], 'console errors during resize');
-  await metrics(page, 'resize-mid-animation');
+  await recordMetrics(page, 'resize-mid-animation');
   await context.close();
 });
 
@@ -154,6 +159,14 @@ test('reduced motion uses instant transform state', async () => {
   const transform = await panel.evaluate((element) => getComputedStyle(element).transform);
   assert.ok(transform === 'none' || transform === 'matrix(1, 0, 0, 1, 0, 0)', `unexpected transform: ${transform}`);
   assert.deepEqual(errors, [], 'console errors under reduced motion');
-  await metrics(page, 'reduced-motion');
+  await recordMetrics(page, 'reduced-motion');
+  await context.close();
+});
+
+test('performance trace keeps long tasks under 50ms', async () => {
+  const { context, page } = await openGallery();
+  await cycleDrawer(page, 1);
+  await page.waitForTimeout(250);
+  await metrics(page, 'interaction-trace');
   await context.close();
 });

@@ -7,13 +7,13 @@ export function Card({
   children,
   className,
   as: Tag = 'section',
-}: {
+  ...props
+}: React.HTMLAttributes<HTMLElement> & {
   children: ReactNode;
-  className?: string;
   as?: 'section' | 'div' | 'article';
 }) {
   return (
-    <Tag className={cn('rounded-card bg-surface p-5 shadow-elevated', className)}>
+    <Tag {...props} className={cn('rounded-card bg-surface p-5 shadow-elevated', className)}>
       {children}
     </Tag>
   );
@@ -43,7 +43,7 @@ export function PageHeader({
         </h1>
         {subtitle ? <p className="mt-1 max-w-2xl text-sm text-copy-muted">{subtitle}</p> : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex flex-wrap items-center gap-2 text-ink">{actions}</div> : null}
     </header>
   );
 }
@@ -204,6 +204,19 @@ export function StatePanel({
   );
 }
 
+export function NotFoundPage() {
+  return (
+    <div data-testid="not-found-page" className="mx-auto max-w-xl px-4 py-16">
+      <StatePanel
+        kind="empty"
+        title="Page not found"
+        message="The page you requested is not part of this workspace."
+        action={<PrimaryLink to="/">Go to home</PrimaryLink>}
+      />
+    </div>
+  );
+}
+
 export function PillBadge({
   children,
   tone = 'neutral',
@@ -268,7 +281,12 @@ export function DataGrid<T>({
 }) {
   if (!rows.length) return <StatePanel title={emptyTitle} message={emptyMessage} />;
   return (
-    <div className="w-full overflow-x-auto rounded-panel bg-muted-surface">
+    <div
+      role="region"
+      aria-label="Table scroll area"
+      tabIndex={0}
+      className="w-full overflow-x-auto rounded-panel bg-muted-surface"
+    >
       <table className="w-full min-w-[640px] border-collapse text-left">
         <thead>
           <tr>

@@ -70,6 +70,46 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
+const TEMP_SESSION_KEY = 'lilac-temp-session';
+
+export interface TempSession {
+  email: string;
+  fullName: string;
+  permissions: string[];
+  modules: ModuleKey[];
+  activeModule: ModuleKey;
+  realm: Realm;
+}
+
+export function activateTempSession(input: Partial<TempSession> = {}): void {
+  if (!__ENABLE_DEV_UI__) return;
+  const session: TempSession = {
+    email: input.email ?? 'superadmin@lilac.test',
+    fullName: input.fullName ?? 'Temporary Super Admin',
+    permissions: input.permissions ?? ['*'],
+    modules: input.modules ?? ['hr', 'retail', 'school', 'accounts'],
+    activeModule: input.activeModule ?? 'accounts',
+    realm: input.realm ?? 'tenant',
+  };
+  window.sessionStorage.setItem(TEMP_SESSION_KEY, JSON.stringify(session));
+  window.dispatchEvent(new Event('lilac:temp-session'));
+}
+
+export function clearTempSession(): void {
+  window.sessionStorage.removeItem(TEMP_SESSION_KEY);
+  window.dispatchEvent(new Event('lilac:temp-session'));
+}
+
+function readTempSession(): TempSession | null {
+  if (!__ENABLE_DEV_UI__) return null;
+  try {
+    const raw = window.sessionStorage.getItem(TEMP_SESSION_KEY);
+    return raw ? (JSON.parse(raw) as TempSession) : null;
+  } catch {
+    return null;
+  }
+}
+
 function realmFromPath(): Realm | null {
   const path = window.location.pathname;
   if (path.startsWith('/platform')) return 'platform';
@@ -154,6 +194,69 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       return;
     }
     try {
+      const temp = __ENABLE_DEV_UI__ ? readTempSession() : null;
+      if (temp) {
+        const activeModule = temp.modules.includes(temp.activeModule) ? temp.activeModule : temp.modules[0] ?? 'accounts';
+        const clientNames: Partial<Record<ModuleKey, string>> = {
+          accounts: 'Meridian Traders, Islamabad',
+          school: 'Beacon Academy, Karachi',
+          retail: 'Northwind Retail, Lahore',
+        };
+        const tempUser: SessionUser = {
+          id: 'usr_temp_superadmin',
+          email: temp.email,
+          full_name: temp.fullName,
+          realm: temp.realm,
+          status: 'active',
+          mfa_enabled: true,
+          must_change_password: false,
+          client_id: 'cl_temp_meridian',
+          active_module: activeModule,
+          memberships: temp.modules.map((moduleKey) => ({
+            module_key: moduleKey,
+            role: 'superadmin',
+            permissions_hash: `temp-${moduleKey}`,
+          })),
+        };
+        const tempWorkspace: WorkspaceMe = {
+          mode: temp.realm === 'platform' ? 'platform' : 'tenant',
+          reason: null,
+          accessId: null,
+          user: { id: tempUser.id, email: tempUser.email },
+          client: {
+            id: 'cl_temp_meridian',
+            name: clientNames[activeModule] ?? 'Meridian Traders, Islamabad',
+            slug: 'temp-superadmin',
+            status: 'active',
+          },
+          modules: temp.modules.map((moduleKey) => ({
+            module_key: moduleKey,
+            status: 'active',
+            name: moduleKey.charAt(0).toUpperCase() + moduleKey.slice(1),
+          })),
+          activeModule,
+          permissions: temp.permissions,
+        };
+        setUser(tempUser);
+        setRealm(temp.realm);
+        setActiveRealm(temp.realm);
+        setWorkspace(tempWorkspace);
+        setPlatform(temp.realm === 'platform'
+          ? {
+              user: {
+                id: tempUser.id,
+                email: tempUser.email,
+                full_name: tempUser.full_name,
+                mfa_enabled: true,
+                must_change_password: false,
+                last_login_at: null,
+              },
+              permissions: temp.permissions,
+            }
+          : null);
+        setStatus('authenticated');
+        return;
+      }
       const pathRealm = realmFromPath();
       const realms: Realm[] = pathRealm === 'tenant'
         ? ['tenant', 'platform']
@@ -207,8 +310,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setPlatform(null);
       setStatus('guest');
     };
+    const onTempSession = () => void reload();
     window.addEventListener('lilac:unauthenticated', onUnauthenticated);
-    return () => window.removeEventListener('lilac:unauthenticated', onUnauthenticated);
+    window.addEventListener('lilac:temp-session', onTempSession);
+    return () => {
+      window.removeEventListener('lilac:unauthenticated', onUnauthenticated);
+      window.removeEventListener('lilac:temp-session', onTempSession);
+    };
   }, [reload]);
 
   const login = useCallback<AuthContextValue['login']>(
@@ -336,6 +444,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setError(null);
     }
     setCsrfToken(null);
+    if (__ENABLE_DEV_UI__) clearTempSession();
     passwordRef.current = null;
     setUser(null);
     setPlatform(null);

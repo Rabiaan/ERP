@@ -1,0 +1,1814 @@
+{
+  "generatedAt": "2026-11-23T18:57:41.868Z",
+  "baseUrl": "http://localhost:3000",
+  "screens": [
+    {
+      "group": "platform",
+      "name": "platform-overview",
+      "route": "/platform",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "clients",
+      "route": "/platform/clients",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "client-detail",
+      "route": "/platform/clients/cl_northwind",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "client-new",
+      "route": "/platform/clients/new",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "modules",
+      "route": "/platform/modules",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "module-instances",
+      "route": "/platform/modules/instances",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "provisioning",
+      "route": "/platform/provisioning",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "plans",
+      "route": "/platform/plans",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "access-log",
+      "route": "/platform/access-log",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "audit",
+      "route": "/platform/audit",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "health",
+      "route": "/platform/health",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "platform-users",
+      "route": "/platform/platform-users",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "platform-overview",
+      "route": "/platform",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "clients",
+      "route": "/platform/clients",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "client-detail",
+      "route": "/platform/clients/cl_northwind",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "client-new",
+      "route": "/platform/clients/new",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "modules",
+      "route": "/platform/modules",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "module-instances",
+      "route": "/platform/modules/instances",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "provisioning",
+      "route": "/platform/provisioning",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "plans",
+      "route": "/platform/plans",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "access-log",
+      "route": "/platform/access-log",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "audit",
+      "route": "/platform/audit",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "health",
+      "route": "/platform/health",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "platform-users",
+      "route": "/platform/platform-users",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "platform-overview",
+      "route": "/platform",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "clients",
+      "route": "/platform/clients",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "client-detail",
+      "route": "/platform/clients/cl_northwind",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "client-new",
+      "route": "/platform/clients/new",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "modules",
+      "route": "/platform/modules",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "module-instances",
+      "route": "/platform/modules/instances",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "provisioning",
+      "route": "/platform/provisioning",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "plans",
+      "route": "/platform/plans",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "access-log",
+      "route": "/platform/access-log",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "audit",
+      "route": "/platform/audit",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "health",
+      "route": "/platform/health",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "platform-users",
+      "route": "/platform/platform-users",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "platform",
+      "name": "platform-overview",
+      "route": "/platform",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "clients",
+      "route": "/platform/clients",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "client-detail",
+      "route": "/platform/clients/cl_northwind",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "client-new",
+      "route": "/platform/clients/new",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "modules",
+      "route": "/platform/modules",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "module-instances",
+      "route": "/platform/modules/instances",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "provisioning",
+      "route": "/platform/provisioning",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "plans",
+      "route": "/platform/plans",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "access-log",
+      "route": "/platform/access-log",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "audit",
+      "route": "/platform/audit",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "health",
+      "route": "/platform/health",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "platform",
+      "name": "platform-users",
+      "route": "/platform/platform-users",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-dashboard",
+      "route": "/w/retail/dashboard",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-invoice",
+      "route": "/w/retail/invoice",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-duplicate-bill",
+      "route": "/w/retail/duplicate-bill",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-refunds",
+      "route": "/w/retail/refunds",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-products",
+      "route": "/w/retail/products",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-stock",
+      "route": "/w/retail/stock",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-purchases",
+      "route": "/w/retail/purchases",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-expenses",
+      "route": "/w/retail/expenses",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-administration",
+      "route": "/w/retail/administration/users",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-dashboard",
+      "route": "/w/retail/dashboard",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-invoice",
+      "route": "/w/retail/invoice",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-duplicate-bill",
+      "route": "/w/retail/duplicate-bill",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-refunds",
+      "route": "/w/retail/refunds",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-products",
+      "route": "/w/retail/products",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-stock",
+      "route": "/w/retail/stock",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-purchases",
+      "route": "/w/retail/purchases",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-expenses",
+      "route": "/w/retail/expenses",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-administration",
+      "route": "/w/retail/administration/users",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-dashboard",
+      "route": "/w/retail/dashboard",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-invoice",
+      "route": "/w/retail/invoice",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-duplicate-bill",
+      "route": "/w/retail/duplicate-bill",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-refunds",
+      "route": "/w/retail/refunds",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-products",
+      "route": "/w/retail/products",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-stock",
+      "route": "/w/retail/stock",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-purchases",
+      "route": "/w/retail/purchases",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-expenses",
+      "route": "/w/retail/expenses",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-administration",
+      "route": "/w/retail/administration/users",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "retail",
+      "name": "retail-dashboard",
+      "route": "/w/retail/dashboard",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-invoice",
+      "route": "/w/retail/invoice",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-duplicate-bill",
+      "route": "/w/retail/duplicate-bill",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-refunds",
+      "route": "/w/retail/refunds",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-products",
+      "route": "/w/retail/products",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-stock",
+      "route": "/w/retail/stock",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-purchases",
+      "route": "/w/retail/purchases",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-expenses",
+      "route": "/w/retail/expenses",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "retail",
+      "name": "retail-administration",
+      "route": "/w/retail/administration/users",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-dashboard",
+      "route": "/w/school/dashboard",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-students",
+      "route": "/w/school/students",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-guardians",
+      "route": "/w/school/guardians",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-classes",
+      "route": "/w/school/classes",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-subjects",
+      "route": "/w/school/subjects",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-exams",
+      "route": "/w/school/exams",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-grades",
+      "route": "/w/school/grades",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-invoices",
+      "route": "/w/school/fee-invoices",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-payments",
+      "route": "/w/school/fee-payments",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-staff",
+      "route": "/w/school/staff",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-transport-routes",
+      "route": "/w/school/transport-routes",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-admissions",
+      "route": "/w/school/admissions",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-attendance",
+      "route": "/w/school/attendance",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-timetable",
+      "route": "/w/school/timetable",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-generation",
+      "route": "/w/school/fee-generation",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-student-profile",
+      "route": "/w/school/students/student-1",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-administration",
+      "route": "/w/school/administration/users",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-dashboard",
+      "route": "/w/school/dashboard",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-students",
+      "route": "/w/school/students",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-guardians",
+      "route": "/w/school/guardians",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-classes",
+      "route": "/w/school/classes",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-subjects",
+      "route": "/w/school/subjects",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-exams",
+      "route": "/w/school/exams",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-grades",
+      "route": "/w/school/grades",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-invoices",
+      "route": "/w/school/fee-invoices",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-payments",
+      "route": "/w/school/fee-payments",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-staff",
+      "route": "/w/school/staff",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-transport-routes",
+      "route": "/w/school/transport-routes",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-admissions",
+      "route": "/w/school/admissions",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-attendance",
+      "route": "/w/school/attendance",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-timetable",
+      "route": "/w/school/timetable",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-generation",
+      "route": "/w/school/fee-generation",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-student-profile",
+      "route": "/w/school/students/student-1",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-administration",
+      "route": "/w/school/administration/users",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-dashboard",
+      "route": "/w/school/dashboard",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-students",
+      "route": "/w/school/students",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-guardians",
+      "route": "/w/school/guardians",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-classes",
+      "route": "/w/school/classes",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-subjects",
+      "route": "/w/school/subjects",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-exams",
+      "route": "/w/school/exams",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-grades",
+      "route": "/w/school/grades",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-invoices",
+      "route": "/w/school/fee-invoices",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-payments",
+      "route": "/w/school/fee-payments",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-staff",
+      "route": "/w/school/staff",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-transport-routes",
+      "route": "/w/school/transport-routes",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-admissions",
+      "route": "/w/school/admissions",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-attendance",
+      "route": "/w/school/attendance",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-timetable",
+      "route": "/w/school/timetable",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-generation",
+      "route": "/w/school/fee-generation",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-student-profile",
+      "route": "/w/school/students/student-1",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-administration",
+      "route": "/w/school/administration/users",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "school",
+      "name": "school-dashboard",
+      "route": "/w/school/dashboard",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-students",
+      "route": "/w/school/students",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-guardians",
+      "route": "/w/school/guardians",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-classes",
+      "route": "/w/school/classes",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-subjects",
+      "route": "/w/school/subjects",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-exams",
+      "route": "/w/school/exams",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-grades",
+      "route": "/w/school/grades",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-invoices",
+      "route": "/w/school/fee-invoices",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-payments",
+      "route": "/w/school/fee-payments",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-staff",
+      "route": "/w/school/staff",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-transport-routes",
+      "route": "/w/school/transport-routes",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-admissions",
+      "route": "/w/school/admissions",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-attendance",
+      "route": "/w/school/attendance",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-timetable",
+      "route": "/w/school/timetable",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-fee-generation",
+      "route": "/w/school/fee-generation",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-student-profile",
+      "route": "/w/school/students/student-1",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "school",
+      "name": "school-administration",
+      "route": "/w/school/administration/users",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-dashboard",
+      "route": "/w/accounts/dashboard",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-chart-of-accounts",
+      "route": "/w/accounts/chart-of-accounts",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-journals",
+      "route": "/w/accounts/journals",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-ledgers",
+      "route": "/w/accounts/ledgers",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-receivables",
+      "route": "/w/accounts/ar-open-items",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-payables",
+      "route": "/w/accounts/ap-open-items",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-bank-accounts",
+      "route": "/w/accounts/bank-accounts",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-fiscal-periods",
+      "route": "/w/accounts/fiscal-periods",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-users",
+      "route": "/w/accounts/administration/users",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-roles",
+      "route": "/w/accounts/administration/roles",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-company",
+      "route": "/w/accounts/administration/company",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-branches",
+      "route": "/w/accounts/administration/branches",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-tax",
+      "route": "/w/accounts/administration/tax",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-audit",
+      "route": "/w/accounts/administration/audit",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-uploads",
+      "route": "/w/accounts/administration/uploads",
+      "theme": "light",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-dashboard",
+      "route": "/w/accounts/dashboard",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-chart-of-accounts",
+      "route": "/w/accounts/chart-of-accounts",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-journals",
+      "route": "/w/accounts/journals",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-ledgers",
+      "route": "/w/accounts/ledgers",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-receivables",
+      "route": "/w/accounts/ar-open-items",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-payables",
+      "route": "/w/accounts/ap-open-items",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-bank-accounts",
+      "route": "/w/accounts/bank-accounts",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-fiscal-periods",
+      "route": "/w/accounts/fiscal-periods",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-users",
+      "route": "/w/accounts/administration/users",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-roles",
+      "route": "/w/accounts/administration/roles",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-company",
+      "route": "/w/accounts/administration/company",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-branches",
+      "route": "/w/accounts/administration/branches",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-tax",
+      "route": "/w/accounts/administration/tax",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-audit",
+      "route": "/w/accounts/administration/audit",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-uploads",
+      "route": "/w/accounts/administration/uploads",
+      "theme": "light",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-dashboard",
+      "route": "/w/accounts/dashboard",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-chart-of-accounts",
+      "route": "/w/accounts/chart-of-accounts",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-journals",
+      "route": "/w/accounts/journals",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-ledgers",
+      "route": "/w/accounts/ledgers",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-receivables",
+      "route": "/w/accounts/ar-open-items",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-payables",
+      "route": "/w/accounts/ap-open-items",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-bank-accounts",
+      "route": "/w/accounts/bank-accounts",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-fiscal-periods",
+      "route": "/w/accounts/fiscal-periods",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-users",
+      "route": "/w/accounts/administration/users",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-roles",
+      "route": "/w/accounts/administration/roles",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-company",
+      "route": "/w/accounts/administration/company",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-branches",
+      "route": "/w/accounts/administration/branches",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-tax",
+      "route": "/w/accounts/administration/tax",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-audit",
+      "route": "/w/accounts/administration/audit",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-uploads",
+      "route": "/w/accounts/administration/uploads",
+      "theme": "dark",
+      "width": 1440,
+      "axe": "passed"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-dashboard",
+      "route": "/w/accounts/dashboard",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-chart-of-accounts",
+      "route": "/w/accounts/chart-of-accounts",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-journals",
+      "route": "/w/accounts/journals",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-ledgers",
+      "route": "/w/accounts/ledgers",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-receivables",
+      "route": "/w/accounts/ar-open-items",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-payables",
+      "route": "/w/accounts/ap-open-items",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-bank-accounts",
+      "route": "/w/accounts/bank-accounts",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-fiscal-periods",
+      "route": "/w/accounts/fiscal-periods",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-users",
+      "route": "/w/accounts/administration/users",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-roles",
+      "route": "/w/accounts/administration/roles",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-company",
+      "route": "/w/accounts/administration/company",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-branches",
+      "route": "/w/accounts/administration/branches",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-tax",
+      "route": "/w/accounts/administration/tax",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-audit",
+      "route": "/w/accounts/administration/audit",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    },
+    {
+      "group": "accounts",
+      "name": "accounts-admin-uploads",
+      "route": "/w/accounts/administration/uploads",
+      "theme": "dark",
+      "width": 390,
+      "axe": "not-run"
+    }
+  ],
+  "responsive": [
+    {
+      "route": "/platform",
+      "width": 1440,
+      "pageOverflow": false
+    },
+    {
+      "route": "/platform",
+      "width": 1280,
+      "pageOverflow": false
+    },
+    {
+      "route": "/platform",
+      "width": 1024,
+      "pageOverflow": false
+    },
+    {
+      "route": "/platform",
+      "width": 768,
+      "pageOverflow": false
+    },
+    {
+      "route": "/platform",
+      "width": 390,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/retail/products",
+      "width": 1440,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/retail/products",
+      "width": 1280,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/retail/products",
+      "width": 1024,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/retail/products",
+      "width": 768,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/retail/products",
+      "width": 390,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/school/students",
+      "width": 1440,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/school/students",
+      "width": 1280,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/school/students",
+      "width": 1024,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/school/students",
+      "width": 768,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/school/students",
+      "width": 390,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/accounts/journals",
+      "width": 1440,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/accounts/journals",
+      "width": 1280,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/accounts/journals",
+      "width": 1024,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/accounts/journals",
+      "width": 768,
+      "pageOverflow": false
+    },
+    {
+      "route": "/w/accounts/journals",
+      "width": 390,
+      "pageOverflow": false
+    }
+  ],
+  "metrics": [
+    {
+      "scenario": "f7-motion-stress",
+      "cls": 0,
+      "longTasks": [
+        160,
+        56
+      ]
+    }
+  ]
+}

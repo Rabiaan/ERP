@@ -34,6 +34,7 @@ export function AppShell({ kind, sections, children }: ShellProps) {
   const override = usePlatformOverride();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { setIsMobileNavOpen } = app;
   const { setOriginFromElement } = useMotionOrigin();
   const mainRef = useRef<HTMLElement>(null);
   const [switchOpen, setSwitchOpen] = useState(false);
@@ -51,8 +52,8 @@ export function AppShell({ kind, sections, children }: ShellProps) {
 
   useEffect(() => {
     mainRef.current?.focus();
-    app.setIsMobileNavOpen(false);
-  }, [pathname, app]);
+    setIsMobileNavOpen(false);
+  }, [pathname, setIsMobileNavOpen]);
 
   useEffect(() => {
     const handle = (event: KeyboardEvent) => {
@@ -172,6 +173,7 @@ export function AppShell({ kind, sections, children }: ShellProps) {
       >
         Skip to main content
       </a>
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only" data-testid="live-status" />
 
       <div className="mx-auto flex w-full max-w-[1680px] gap-4 p-4">
         {app.isSidebarCollapsed || !isWide ? (

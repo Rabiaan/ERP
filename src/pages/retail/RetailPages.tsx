@@ -283,7 +283,7 @@ export function RetailInvoiceBuilderPage() {
                 <button type="button" aria-label={`Remove product ${index + 1}`} onClick={() => setLines(lines.filter((_, i) => i !== index))} className="mt-6 h-10 rounded-full text-xs text-critical hover:bg-critical-soft">×</button>
               </div>
             ))}
-            <button type="button" onClick={() => setLines([...lines, { productId: '', qty: 1 }])} className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-xs font-medium shadow-sm hover:bg-violet-surface">
+            <button type="button" onClick={() => setLines([...lines, { productId: '', qty: 1 }])} className="inline-flex h-10 items-center gap-2 rounded-full bg-raised px-4 text-xs font-medium shadow-sm hover:bg-violet-surface">
               <Plus className="h-3.5 w-3.5" aria-hidden /> Add product
             </button>
           </div>
@@ -301,14 +301,14 @@ export function RetailInvoiceBuilderPage() {
               <span data-testid="invoice-total"><CountUp value={total} format={money} /></span>
             </div>
           </div>
-          <button type="button" data-testid="invoice-save-draft" onClick={() => void createDraft()} className="mt-5 h-11 w-full rounded-full bg-[var(--color-retail)] text-xs font-medium text-white hover:bg-[var(--color-retail-strong)]">Save draft invoice</button>
+          <button type="button" data-testid="invoice-save-draft" onClick={() => void createDraft()} className="mt-5 h-11 w-full rounded-full bg-[var(--color-retail)] text-xs font-medium text-on-brand hover:bg-[var(--color-retail-strong)]">Save draft invoice</button>
           {lastInvoice ? (
             <div className="mt-4 space-y-2 rounded-[16px] bg-[var(--color-retail-soft)] p-3">
               <p className="text-xs font-medium text-[var(--color-retail-strong)]">Last invoice: {lastInvoice.number}</p>
-              <button type="button" data-testid="invoice-finalize" disabled={!canApprove || lastInvoice.status !== 'draft'} onClick={() => void changeInvoice('finalize')} className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-full bg-white text-xs font-medium text-[var(--color-retail-strong)] disabled:opacity-40">
+              <button type="button" data-testid="invoice-finalize" disabled={!canApprove || lastInvoice.status !== 'draft'} onClick={() => void changeInvoice('finalize')} className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-full bg-raised text-xs font-medium text-[var(--color-retail-strong)] disabled:opacity-40">
                 <Check className="h-3.5 w-3.5" aria-hidden /> Finalize
               </button>
-              <button type="button" data-testid="invoice-duplicate" onClick={() => void changeInvoice('duplicate')} className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-full bg-white text-xs font-medium text-[var(--color-retail-strong)]">
+              <button type="button" data-testid="invoice-duplicate" onClick={() => void changeInvoice('duplicate')} className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-full bg-raised text-xs font-medium text-[var(--color-retail-strong)]">
                 <Copy className="h-3.5 w-3.5" aria-hidden /> Duplicate
               </button>
             </div>
@@ -349,7 +349,7 @@ export function RetailDuplicateBillPage() {
           </select>
         </Field>
         {message ? <p role="status" className="mt-3 text-xs text-[var(--color-retail-strong)]">{message}</p> : null}
-        <button type="button" data-testid="duplicate-create" disabled={!sourceId} onClick={() => void duplicate()} className="mt-5 h-11 rounded-full bg-[var(--color-retail)] px-6 text-xs font-medium text-white disabled:opacity-40">Create duplicate</button>
+        <button type="button" data-testid="duplicate-create" disabled={!sourceId} onClick={() => void duplicate()} className="mt-5 h-11 rounded-full bg-[var(--color-retail)] px-6 text-xs font-medium text-on-brand disabled:opacity-40">Create duplicate</button>
       </Card>
     </>
   );
@@ -408,8 +408,8 @@ export function RetailRefundPage() {
               </div>
               {canApprove ? (
                 <div className="mt-4 flex gap-2">
-                  <button type="button" data-testid="refund-approve" onClick={() => void decide('approved')} className="h-9 rounded-full bg-[var(--color-retail)] px-4 text-xs font-medium text-white">Approve</button>
-                  <button type="button" data-testid="refund-reject" onClick={() => void decide('rejected')} className="h-9 rounded-full bg-white px-4 text-xs font-medium text-critical-strong">Reject</button>
+                  <button type="button" data-testid="refund-approve" onClick={() => void decide('approved')} className="h-9 rounded-full bg-[var(--color-retail)] px-4 text-xs font-medium text-on-brand">Approve</button>
+                  <button type="button" data-testid="refund-reject" onClick={() => void decide('rejected')} className="h-9 rounded-full bg-raised px-4 text-xs font-medium text-critical-strong">Reject</button>
                 </div>
               ) : null}
             </div>
@@ -450,7 +450,7 @@ export function RetailAdminPage({ section }: { section: string }) {
               <input id={`admin-${field.replace(/\s+/g, '-').toLowerCase()}`} className={inputClass} value={values[field]} onChange={() => undefined} placeholder={field} />
             </Field>
           ))}
-          <button type="button" onClick={() => setMessage(`${config.title} settings saved locally for this workspace.`)} className="h-10 rounded-full bg-[var(--color-retail)] px-5 text-xs font-medium text-white">Save settings</button>
+          <button type="button" onClick={() => setMessage(`${config.title} settings saved locally for this workspace.`)} className="h-10 rounded-full bg-[var(--color-retail)] px-5 text-xs font-medium text-on-brand">Save settings</button>
         </div>
       </Card>
     </>

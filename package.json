@@ -32,6 +32,12 @@
     "test:f2:screenshots": "node tests/f2-screenshots.mjs",
     "test:f4": "node --test tests/f4-retail.spec.mjs",
     "test:f4:screenshots": "node tests/f4-screenshots.mjs",
+    "test:f5": "node --test tests/f5-school.spec.mjs",
+    "test:f5:screenshots": "node tests/f5-screenshots.mjs",
+    "test:f6": "node --test tests/f6-accounts.spec.mjs",
+    "test:f6:screenshots": "node tests/f6-screenshots.mjs",
+    "test:f7": "node --test tests/f7-polish.spec.mjs && npm run test:motion",
+    "test:f7:screenshots": "node tests/f7-screenshots.mjs",
     "security:audit": "npm audit --omit=dev",
     "security:scan": "node scripts/secret-scan.mjs",
     "security:gates": "npm run security:audit && npm run security:scan"

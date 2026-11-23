@@ -1,11 +1,16 @@
 {
-  "generatedAt": "2026-11-21T17:47:25.829Z",
+  "generatedAt": "2026-11-23T19:06:31.054Z",
   "baseUrl": "http://localhost:3000",
   "scenarios": [
     {
       "scenario": "drawer-20x",
       "cls": 0,
-      "longTasks": []
+      "longTasks": [
+        57,
+        55,
+        57,
+        50
+      ]
     },
     {
       "scenario": "route-history",
@@ -19,6 +24,11 @@
     },
     {
       "scenario": "reduced-motion",
+      "cls": 0,
+      "longTasks": []
+    },
+    {
+      "scenario": "interaction-trace",
       "cls": 0,
       "longTasks": []
     }

@@ -19,6 +19,7 @@ import {
 
 export * from './platformModel';
 export * from './retailModel';
+export * from './schoolModel';
 
 import { retailProvider } from './retailModel';
 

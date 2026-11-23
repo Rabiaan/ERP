@@ -69,7 +69,7 @@ export function AsyncView<T>({
           <button
             type="button"
             onClick={state.reload}
-            className="mt-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-[#0E0E12] shadow-sm hover:bg-[#F5F3FB]"
+            className="mt-2 rounded-full bg-white px-4 py-2 text-xs font-medium text-[var(--color-ink)] shadow-sm hover:bg-[var(--color-violet-surface)]"
           >
             Try again
           </button>

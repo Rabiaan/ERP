@@ -43,3 +43,13 @@ F1 token reference for Lilac Office. Tailwind v4 utilities come from `@theme` in
 - **ARIA:** dialogs use `role="dialog"`, `aria-modal="true"`, and `aria-labelledby`; nav uses `aria-current="page"`; tabs use `role="tab"`/`aria-selected`; decorative icons and scrims use `aria-hidden`; state panels use `role="alert"` or `role="status"`.
 - **Reduced motion:** `prefers-reduced-motion` zeroes animation/transition durations globally (`src/index.css:288`), and `motionTransition(preset, reduced)` drops transform offsets to 0.01s.
 - **Focus visibility:** `:focus-visible` draws a 2px `--Primary` outline with 2px offset (`src/index.css:199`); buttons add a ring with 2px offset.
+
+## F7 additions
+
+- **Dark mode:** `[data-theme="dark"]` overrides the light palette; headings resolve to `--ink`, surfaces use `bg-surface`/`bg-raised` and light module-colour CTAs use `text-on-brand` instead of `text-white`.
+- **Module colour:** retail, school, accounts and admin accents remain tokenized via `--color-*` variables. Do not darken a module token to fix contrast; change the foreground to `text-on-brand`.
+- **Touch targets:** mobile controls under 640px get a 44px minimum height; tables scroll inside labelled regions and grid/flex children get `min-width: 0` to prevent page overflow.
+- **Fonts:** Inter and IBM Plex Sans use unicode-range subsets; production HTML preloads latin 400/600 woff2 files through the `font-preload` Vite plugin.
+- **Live status:** `AppShell` renders a global visually hidden `role="status"` region for mock-action confirmations.
+- **404:** `NotFoundPage` is the catch-all route result and uses the same Card, button and token language as the rest of the system.
+- **Verification:** F7 evidence is in `docs/reports/STAGE_7_REPORT.md`, `docs/reports/f7-verification.json` and `docs/reports/motion-performance.json`.

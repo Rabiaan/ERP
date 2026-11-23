@@ -75,12 +75,13 @@ export const platformNav: NavSection[] = [
 ];
 
 const adminSubmenu = (module: string): NavItem[] => [
-  { to: `/w/${module}/administration/users`, label: 'Users', icon: Users, permission: 'administration.users.manage' },
-  { to: `/w/${module}/administration/roles`, label: 'Roles & permissions', icon: ShieldCheck, permission: 'administration.roles.manage' },
-  { to: `/w/${module}/administration/company`, label: 'Company profile', icon: Building2, permission: 'administration.company.manage' },
-  { to: `/w/${module}/administration/branches`, label: 'Branches & warehouses', icon: Waypoints, permission: 'administration.branches.manage' },
-  { to: `/w/${module}/administration/tax`, label: 'Tax settings', icon: ReceiptText, permission: 'administration.tax.manage' },
-  { to: `/w/${module}/administration/audit`, label: 'Audit log', icon: FileClock, permission: 'administration.audit.view' },
+  { to: `/w/${module}/administration/users`, label: 'Users', icon: Users, permission: 'admin.users.view' },
+  { to: `/w/${module}/administration/roles`, label: 'Roles & permissions', icon: ShieldCheck, permission: 'admin.roles.view' },
+  { to: `/w/${module}/administration/company`, label: 'Company profile', icon: Building2, permission: 'admin.company.view' },
+  { to: `/w/${module}/administration/branches`, label: 'Branches & warehouses', icon: Waypoints, permission: 'admin.branches.view' },
+  { to: `/w/${module}/administration/tax`, label: 'Tax settings', icon: ReceiptText, permission: 'admin.tax.view' },
+  { to: `/w/${module}/administration/audit`, label: 'Audit log', icon: FileClock, permission: 'admin.audit.view' },
+  { to: `/w/${module}/administration/uploads`, label: 'Uploads', icon: FileSpreadsheet, permission: 'admin.uploads.view' },
 ];
 
 const resource = (module: string, segment: string, label: string, icon: LucideIcon): NavItem => ({
@@ -193,6 +194,7 @@ export function workspaceNav(module: string): NavSection[] {
           resource('school', 'exams', 'Exams', ClipboardList),
           resource('school', 'grades', 'Grades', BarChart3),
           resource('school', 'fee-invoices', 'Fees', ReceiptText),
+          resource('school', 'fee-payments', 'Fee payments', ReceiptText),
           resource('school', 'staff', 'Staff', HardHat),
           resource('school', 'timetable', 'Timetable', Clock3),
           resource('school', 'transport-routes', 'Transport', Waypoints),
