@@ -8,5 +8,6 @@ coverage/
 .env*
 !.env.example
 .shots/
-graphify-out/cache/
-graphify-out/.graphify_*
+graphify-out/
+docs/ui/
+.kilo/
